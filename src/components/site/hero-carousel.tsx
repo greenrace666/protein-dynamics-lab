@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useScroll } from "motion/react";
 import { Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
-import group from "@/assets/group.webp.asset.json";
-import lab from "@/assets/lab.webp.asset.json";
-import atoms from "@/assets/atoms.webp.asset.json";
+import group from "@/assets/group.webp";
+import lab from "@/assets/lab.webp";
+import atoms from "@/assets/atoms.webp";
 import { Doodle } from "./reveal";
 
 const SLIDES = [
-  { bg: lab.url, word: "PROTEIN", sub: "Simulating enzymes at the speed of atoms", alt: "The lab's computer workstations" },
-  { bg: atoms.url, word: "DYNAMICS", sub: "Rare events, free energies & proton transfer", alt: "A ball-and-stick molecular model" },
+  { bg: lab, word: "PROTEIN", sub: "Simulating enzymes at the speed of atoms", alt: "The lab's computer workstations" },
+  { bg: atoms, word: "DYNAMICS", sub: "Rare events, free energies & proton transfer", alt: "A ball-and-stick molecular model" },
   { bg: null, word: "LAB", sub: "Department of Chemistry · IIT Kharagpur", alt: "" },
 ];
 
@@ -63,8 +63,8 @@ export function HeroCarousel() {
       </motion.div>
       </motion.div>
 
-      <motion.div style={{ x: fgX, rotateY: rotY, rotateX: rotX, y: scrollFg }} className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-5xl justify-center px-2 [transform-style:preserve-3d]">
-        <img src={group.url} alt="Members of the Protein Dynamics Laboratory" className="h-auto max-h-[62svh] w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]" fetchPriority="high" />
+      <motion.div style={{ x: fgX, rotateY: rotY, rotateX: rotX, y: scrollFg }} className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-7xl justify-center px-4 [transform-style:preserve-3d]">
+        <img src={group} alt="Members of the Protein Dynamics Laboratory" className="h-auto max-h-[82svh] w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]" fetchPriority="high" />
       </motion.div>
 
       <motion.div style={{ x: useTransform(sx, (v) => v * 60) }} className="absolute left-4 top-24 hidden sm:block md:left-10">

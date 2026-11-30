@@ -7,7 +7,7 @@ import { THEMES, type Theme } from "@/lib/research";
 import { publications } from "@/lib/publications";
 import { Reveal, SectionTitle, Doodle } from "@/components/site/reveal";
 import { pageHead } from "@/lib/seo";
-import poster from "@/assets/poster.webp.asset.json";
+import poster from "@/assets/poster.webp";
 
 const MolstarViewer = lazy(() => import("@/components/site/molstar-viewer").then((m) => ({ default: m.MolstarViewer })));
 
@@ -49,8 +49,8 @@ function Research() {
       </section>
       <section className="mt-24">
         <SectionTitle kicker="Poster" title="WATOC 2025, Oslo" sub="Effect of glycosylation on the conformational dynamics of the catalytic domain of human carbonic anhydrase IX." />
-        <a href={poster.url} target="_blank" rel="noreferrer" className="glass block overflow-hidden rounded-[2rem]">
-          <img src={poster.url} alt="Poster: effect of glycosylation on human carbonic anhydrase IX" loading="lazy" className="w-full" />
+        <a href={poster} target="_blank" rel="noreferrer" className="glass block overflow-hidden rounded-[2rem]">
+          <img src={poster} alt="Poster: effect of glycosylation on human carbonic anhydrase IX" loading="lazy" className="w-full" />
         </a>
       </section>
     </div>

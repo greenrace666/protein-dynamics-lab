@@ -1,9 +1,10 @@
-import srabani from "@/assets/srabani.webp.asset.json";
-import kriti from "@/assets/kriti.webp.asset.json";
-import dulal from "@/assets/dulal.webp.asset.json";
-import sudipti from "@/assets/sudipti.webp.asset.json";
-import nikil from "@/assets/nikil.webp.asset.json";
-import nidhi from "@/assets/nidhi.webp.asset.json";
+import srabani from "@/assets/srabani.webp";
+import kriti from "@/assets/kriti.webp";
+import dulal from "@/assets/dulal.webp";
+import sudipti from "@/assets/sudipti.webp";
+import nikil from "@/assets/nikil.webp";
+import nidhi from "@/assets/nidhi.webp";
+import akhilesh from "@/assets/akhilesh.webp";
 
 export const LAB = {
   name: "Protein Dynamics Laboratory",
@@ -47,7 +48,7 @@ export const MEMBERS: Member[] = [
     slug: "nidhi-awasthi",
     name: "Dr. Nidhi Awasthi",
     role: "Postdoctoral Fellow",
-    photo: nidhi.url,
+    photo: nidhi,
     education: ["Ph.D. (Chemistry)", "Institutional Post-Doctoral Fellow, IIT Kanpur (2023)"],
     project: "Biomolecular simulations of enzyme dynamics",
     highlights: ["Postdoctoral research in computational chemistry"],
@@ -57,6 +58,7 @@ export const MEMBERS: Member[] = [
     slug: "akhilesh-jaiswar",
     name: "Dr. Akhilesh Jaiswar",
     role: "Postdoctoral Fellow",
+    photo: akhilesh,
     education: ["Ph.D., Department of Chemical Sciences, IISER Kolkata (2020–2026)"],
     project: "Free-energy simulations of metal ions and biomolecules",
     highlights: ["Atomistic and free-energy simulations of Mg²⁺–RNA interactions"],
@@ -70,7 +72,7 @@ export const MEMBERS: Member[] = [
     slug: "dulal-mondal",
     name: "Dulal Mondal",
     role: "PhD Scholar",
-    photo: dulal.url,
+    photo: dulal,
     education: ["Ph.D., Department of Chemistry, IIT Kharagpur (2021–present)"],
     project: "Protonation and conformation-dependent pKa of the proton-shuttle histidine (His-64) in human carbonic anhydrase",
     highlights: ["J. Chem. Theory Comput. 2025", "J. Chem. Sci. 2026", "J. Phys. Chem. B 2023"],
@@ -83,7 +85,7 @@ export const MEMBERS: Member[] = [
     slug: "sudipti-priyadarshini",
     name: "Sudipti Priyadarshini",
     role: "PhD Scholar",
-    photo: sudipti.url,
+    photo: sudipti,
     education: ["Ph.D., Department of Chemistry, IIT Kharagpur"],
     project: "Conformation-dependent unbinding of inhibitors from ribonuclease A and dinucleotide reactivity",
     highlights: ["Chem. Phys. Impact 2026", "Phys. Chem. Chem. Phys. 2026"],
@@ -93,7 +95,7 @@ export const MEMBERS: Member[] = [
     slug: "kriti-shukla",
     name: "Kriti Shukla",
     role: "PhD Scholar",
-    photo: kriti.url,
+    photo: kriti,
     education: ["Ph.D., Department of Chemistry, IIT Kharagpur (2023–present)", "IIT-JAM Chemistry 2020", "UGC Junior Research Fellowship 2022", "INSPIRE Scholar 2017"],
     project: "Effect of glycosylation on the active-site water network and proton shuttle of human carbonic anhydrase IX",
     highlights: ["ChemPhysChem 2025", "Teaching Assistant, NPTEL", "Child Scientist Award 2015"],
@@ -106,7 +108,7 @@ export const MEMBERS: Member[] = [
     slug: "nikil-krishna",
     name: "Nikil Krishna",
     role: "PhD Scholar",
-    photo: nikil.url,
+    photo: nikil,
     education: ["Direct Ph.D., Department of Chemistry, IIT Kharagpur (2026–present)", "Undergraduate research, SASTRA University, Thanjavur", "Summer intern, Chemical Engineering, IIT Dharwad", "GATE AIR 14"],
     project: "Computational structural biology, protein engineering and drug design",
     highlights: ["Protein engineering & drug-discovery pipelines", "Python for structural biology"],
@@ -117,7 +119,7 @@ export const MEMBERS: Member[] = [
 export const PI = {
   name: "Prof. Srabani Taraphder",
   title: "Professor, Department of Chemistry, IIT Kharagpur",
-  photo: srabani.url,
+  photo: srabani,
   email: "srabani@chem.iitkgp.ac.in",
   cv: "https://www.iitkgp.ac.in/assets/bio_sketch/OTYwMjM=.pdf",
   summary:
