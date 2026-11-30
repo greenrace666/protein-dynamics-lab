@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Protein Dynamics Laboratory site)
+- Site content (people, PI, courses) lives in src/lib/site-data.ts, publications in src/lib/publications.ts, research stories in src/lib/research.ts — pages, ⌘K search and the AI assistant all read these, so edit data there, not in pages.
+- Mol* is loaded at runtime from the pdbe-molstar CDN inside a client-only lazy component (src/components/site/molstar-viewer.tsx); never import molstar on the server.
+- The AI assistant goes through src/lib/ai.functions.ts → ai.server.ts with the AI Gateway SDK; site facts are injected as context, so it never needs a database.
+- Folding game rules live in src/lib/fold.ts (pure TS, tested in src/test/fold.test.ts); the component only draws them.
+- Background atoms canvas, Lenis smooth scroll and the AI button are mounted once in __root.tsx.

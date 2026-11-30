@@ -1,0 +1,19 @@
+# Protein Dynamics Laboratory, IIT Kharagpur
+
+> Research group of Prof. Srabani Taraphder (Department of Chemistry, IIT Kharagpur) simulating enzyme dynamics, proton transfer, rare events and glycosylation in human carbonic anhydrases.
+
+Lab B103, Coral Building, Department of Chemistry, IIT Kharagpur 721302, India. Email: srabani@chem.iitkgp.ac.in
+
+## Pages
+
+- [Home](/): Overview, 3D view of carbonic anhydrase IX (PDB 6FE2).
+- [Research](/research): Proton transfer, glycosylation, water networks, inhibitor unbinding.
+- [PI](/pi): Prof. Srabani Taraphder — education, career, awards, NPTEL courses.
+- [Team](/team): PhD scholars and postdoctoral fellows.
+- [Publications](/publications): Searchable list of papers.
+- [Teaching & Media](/teaching): NPTEL thermodynamics courses and lab news.
+- [Contact & Join](/contact): Address, map, and how to join via IIT Kharagpur admissions.
+
+## Optional
+
+- [Play](/play): Protein folding mini-game.
