@@ -1,0 +1,107 @@
+{
+  "nodes": [
+    {
+      "id": "docs_research_images_research_figure_slots",
+      "label": "Research Figure Slots and Source-Paper Plan",
+      "file_type": "document",
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Temporary poster crops filling the eight src/assets/fig-*.jpg slots must be replaced with figures from the specific publications, because posters are not acceptable substitutes for the research page; captions live in src/lib/research.ts (THEMES)."
+    },
+    {
+      "id": "docs_research_images_ca_ix_glycosylation_paper",
+      "label": "CA IX Glycosylation Free-Energy-Landscape Paper (bioRxiv, open access)",
+      "file_type": "paper",
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "source_url": "https://www.biorxiv.org/content/10.64898/2026.08.25.747051v1.full.pdf",
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "This is the only downloaded open-access paper (22 pp), so its glycan conformation ensembles and water-network reorganisation figures are recommended sources for the sugar-coat and glycan-water slots while journal papers remain paywalled."
+    },
+    {
+      "id": "docs_research_images_confined_water_theme_mismatch",
+      "label": "\"Confined Water\" Theme / Publication Topic Mismatch",
+      "file_type": "concept",
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "The Confined water theme's two figure slots show carbonic-anhydrase active-site water, while publications.ts topic \"Confined water\" lists only carbon-nanotube papers; the correct CA water-network DOI is unresolved and needs user confirmation."
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_research_images_research_figure_slots",
+      "target": "readme_protein_dynamics_lab_brief",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_research_images_research_figure_slots",
+      "target": "docs_research_images_ca_ix_glycosylation_paper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_research_images_research_figure_slots",
+      "target": "readme_molstar_6fe2_catalytic_site",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_research_images_confined_water_theme_mismatch",
+      "target": "docs_research_images_research_figure_slots",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_research_images_ca_ix_glycosylation_paper",
+      "target": "readme_srabani_taraphder",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "docs/RESEARCH_IMAGES.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "chunk1_research_figure_provenance",
+      "label": "Research Figure Provenance and Open Questions",
+      "nodes": [
+        "docs_research_images_research_figure_slots",
+        "docs_research_images_ca_ix_glycosylation_paper",
+        "docs_research_images_confined_water_theme_mismatch"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/RESEARCH_IMAGES.md"
+    }
+  ]
+}

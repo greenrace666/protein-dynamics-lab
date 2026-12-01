@@ -13,7 +13,6 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { MoleculeField } from "@/components/site/molecule-field";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { AskAI } from "@/components/site/ask-ai";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -88,10 +87,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Protein Dynamics Laboratory — IIT Kharagpur" },
-      { name: "description", content: "Prof. Srabani Taraphder's group at IIT Kharagpur simulates enzyme dynamics, proton transfer and rare events in proteins." },
+      {
+        name: "description",
+        content:
+          "Prof. Srabani Taraphder's group at IIT Kharagpur simulates enzyme dynamics, proton transfer and rare events in proteins.",
+      },
       { name: "author", content: "Protein Dynamics Laboratory, IIT Kharagpur" },
       { property: "og:title", content: "Protein Dynamics Laboratory — IIT Kharagpur" },
-      { property: "og:description", content: "Computer simulation of enzyme dynamics, proton transfer and rare events." },
+      {
+        property: "og:description",
+        content: "Computer simulation of enzyme dynamics, proton transfer and rare events.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -101,20 +107,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      // Point crawlers and agents at the Markdown index; every page also has a
+      // Markdown form at `.md` on its own URL.
+      { rel: "alternate", href: "/llms.txt", type: "text/markdown", title: "LLM index" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap",
+      },
     ],
     scripts: [
-      { children: "try{var t=localStorage.getItem('pdl-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}" },
+      {
+        children:
+          "try{var t=localStorage.getItem('pdl-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}",
+      },
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ResearchOrganization",
           name: "Protein Dynamics Laboratory",
-          parentOrganization: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Kharagpur" },
-          founder: { "@type": "Person", name: "Srabani Taraphder", jobTitle: "Professor of Chemistry" },
+          parentOrganization: {
+            "@type": "CollegeOrUniversity",
+            name: "Indian Institute of Technology Kharagpur",
+          },
+          founder: {
+            "@type": "Person",
+            name: "Srabani Taraphder",
+            jobTitle: "Professor of Chemistry",
+          },
           address: "Lab B103, Coral Building, Department of Chemistry, IIT Kharagpur 721302, India",
           email: "srabani@chem.iitkgp.ac.in",
         }),
@@ -149,13 +171,17 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <MoleculeField />
       <SmoothScroll />
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2">Skip to content</a>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
       <main id="main" className="overflow-x-clip">
         <Outlet />
       </main>
       <SiteFooter />
-      <AskAI />
       <Toaster />
     </QueryClientProvider>
   );

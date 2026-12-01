@@ -1,0 +1,69 @@
+{
+  "nodes": [
+    {
+      "id": "src_assets_fig_rare_glycan_conformations",
+      "label": "Glycan Chain Conformations Interacting with Glu-106(A)/360(B) Figure",
+      "file_type": "image",
+      "source_file": "src/assets/fig-rare.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_assets_fig_rare_rare_backfolded_state",
+      "label": "Rare Backfolded Glycan State",
+      "file_type": "concept",
+      "source_file": "src/assets/fig-rare.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "src_assets_fig_rare_glycan_conformations",
+      "target": "src_assets_fig_rare_rare_backfolded_state",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/assets/fig-rare.jpg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "src_assets_fig_rare_glycan_conformations",
+      "target": "src_assets_fig_hbonds_glu_106_hbonding",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/assets/fig-rare.jpg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "src_assets_fig_rare_rare_backfolded_state",
+      "target": "src_assets_fig_glycan_backfolded_conformations",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/assets/fig-rare.jpg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "src_assets_fig_rare_rare_backfolded_state",
+      "target": "src_assets_fig_glywater_extended_glycan",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "src/assets/fig-rare.jpg",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

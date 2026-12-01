@@ -6,14 +6,18 @@ Lab B103, Coral Building, Department of Chemistry, IIT Kharagpur 721302, India. 
 
 ## Pages
 
-- [Home](/): Overview, 3D view of carbonic anhydrase IX (PDB 6FE2).
-- [Research](/research): Proton transfer, glycosylation, water networks, inhibitor unbinding.
-- [PI](/pi): Prof. Srabani Taraphder — education, career, awards, NPTEL courses.
-- [Team](/team): PhD scholars and postdoctoral fellows.
-- [Publications](/publications): Searchable list of papers.
-- [Teaching & Media](/teaching): NPTEL thermodynamics courses and lab news.
-- [Contact & Join](/contact): Address, map, and how to join via IIT Kharagpur admissions.
+Every page below is published both as HTML and as Markdown. Append `.md` to the
+page URL (`/research` → `/research.md`), or send `Accept: text/markdown`. The
+whole set is also served from `/md/<page>`, and `/md` is the Markdown index.
+
+- [Home](/index.md): Overview, 3D view of carbonic anhydrase IX (PDB 6FE2), team and latest papers.
+- [Research](/research.md): Proton transfer, glycosylation, active-water networks and inhibitor unbinding.
+- [PI](/pi.md): Prof. Srabani Taraphder — education, career, awards, NPTEL courses.
+- [Team](/team.md): PhD scholars and postdoctoral fellows, with projects, education and links.
+- [Publications](/publications.md): Every paper, chapter and preprint with a DOI, newest first.
+- [Teaching & Media](/teaching.md): NPTEL thermodynamics courses and lab news.
+- [Contact & Join](/contact.md): Address, map, and how to join via IIT Kharagpur admissions.
 
 ## Optional
 
-- [Play](/play): Protein folding mini-game.
+- [Play](/play.md): Protein folding mini-game.

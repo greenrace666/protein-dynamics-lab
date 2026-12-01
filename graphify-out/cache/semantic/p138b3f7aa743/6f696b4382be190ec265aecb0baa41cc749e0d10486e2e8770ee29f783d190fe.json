@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "id": "roadmap_project_roadmap",
+      "label": "Project Roadmap (Open Items)",
+      "file_type": "document",
+      "source_file": "roadmap.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "roadmap_project_roadmap",
+      "target": "readme_group_photo_parallax_hero",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "roadmap.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "roadmap_project_roadmap",
+      "target": "readme_protein_dynamics_lab_brief",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "roadmap.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

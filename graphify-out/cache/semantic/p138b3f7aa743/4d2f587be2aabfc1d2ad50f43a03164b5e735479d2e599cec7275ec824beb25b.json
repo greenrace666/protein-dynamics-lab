@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "src_assets_fig_glycan_conformations",
+      "label": "Conformations of Glycan Chain in Dimeric HCA IX Figure",
+      "file_type": "image",
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_assets_fig_glycan_hca_ix",
+      "label": "Human Carbonic Anhydrase IX (HCA IX-c)",
+      "file_type": "concept",
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_assets_fig_glycan_backfolded_conformations",
+      "label": "Backfolded Glycan Conformations",
+      "file_type": "concept",
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_assets_fig_glycan_amd_tram_sampling",
+      "label": "Accelerated MD with TRAM Reweighting",
+      "file_type": "concept",
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "src_assets_fig_glycan_conformations",
+      "target": "src_assets_fig_glycan_hca_ix",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "src_assets_fig_glycan_conformations",
+      "target": "src_assets_fig_glycan_backfolded_conformations",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "src_assets_fig_glycan_conformations",
+      "target": "src_assets_fig_glycan_amd_tram_sampling",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "src_assets_fig_glycan_amd_tram_sampling",
+      "target": "src_assets_fig_fes_kinetic_macrostates",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "src/assets/fig-glycan.jpg",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "glycan_hbond_and_rare_states",
+      "label": "Glycan Conformations, Rare Backfolded States and Glu-106 H-Bonds",
+      "nodes": [
+        "src_assets_fig_glycan_conformations",
+        "src_assets_fig_rare_glycan_conformations",
+        "src_assets_fig_hbonds_hbond_count_table",
+        "src_assets_fig_glycan_backfolded_conformations",
+        "src_assets_fig_hbonds_glu_106_hbonding",
+        "src_assets_fig_rare_rare_backfolded_state"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "src/assets/fig-glycan.jpg"
+    }
+  ]
+}
