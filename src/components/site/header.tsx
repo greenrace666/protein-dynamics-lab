@@ -18,12 +18,18 @@ export function SiteHeader() {
       <div className="glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full px-3 pl-2">
         <Link to="/" className="flex min-w-0 items-center gap-2" aria-label={`${LAB.name} home`}>
           <LabLogo className="size-9 shrink-0" />
-          <span className="truncate font-display text-sm font-bold leading-tight sm:text-base">Protein Dynamics<span className="hidden text-primary sm:inline"> Lab</span></span>
+          <span className="truncate font-display text-sm font-bold leading-tight sm:text-base">
+            Protein Dynamics<span className="hidden text-primary sm:inline"> Lab</span>
+          </span>
         </Link>
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
-              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground">
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
+              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+            >
               {n.label}
             </Link>
           ))}
@@ -33,15 +39,30 @@ export function SiteHeader() {
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full xl:hidden" aria-label="Open menu"><Menu className="size-5" /></Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full xl:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="size-5" />
+              </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
-              <SheetHeader><SheetTitle className="font-display">Menu</SheetTitle></SheetHeader>
+              <SheetHeader>
+                <SheetTitle className="font-display">Menu</SheetTitle>
+              </SheetHeader>
               <nav className="mt-4 flex flex-col gap-1 px-4" aria-label="Mobile">
                 {NAV.map((n, i) => (
-                  <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
-                    className="flex items-center gap-3 rounded-2xl px-3 py-3 font-display text-lg font-semibold data-[status=active]:bg-primary data-[status=active]:text-primary-foreground">
-                    <span className="font-mono text-xs opacity-60">0{i + 1}</span>{n.label}
+                  <Link
+                    key={n.to}
+                    to={n.to}
+                    onClick={() => setOpen(false)}
+                    activeOptions={{ exact: n.to === "/" }}
+                    className="flex items-center gap-3 rounded-2xl px-3 py-3 font-display text-lg font-semibold data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+                  >
+                    <span className="font-mono text-xs opacity-60">0{i + 1}</span>
+                    {n.label}
                   </Link>
                 ))}
               </nav>

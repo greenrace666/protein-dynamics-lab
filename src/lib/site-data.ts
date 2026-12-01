@@ -10,7 +10,8 @@ export const LAB = {
   short: "PDL",
   tagline: "Watching enzymes move, one rare event at a time.",
   institute: "Department of Chemistry, IIT Kharagpur",
-  address: "Lab B103, Coral Building, Department of Chemistry, Indian Institute of Technology Kharagpur, West Bengal 721302, India",
+  address:
+    "Lab B103, Coral Building, Department of Chemistry, Indian Institute of Technology Kharagpur, West Bengal 721302, India",
   email: "srabani@chem.iitkgp.ac.in",
   mapQuery: "Department of Chemistry, IIT Kharagpur, West Bengal 721302",
 };
@@ -40,7 +41,8 @@ export type Member = {
   socials: Social[];
 };
 
-const scholarSearch = (n: string) => `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${n}" Taraphder`)}`;
+const scholarSearch = (n: string) =>
+  `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${n}" Taraphder`)}`;
 
 export const MEMBERS: Member[] = [
   {
@@ -72,7 +74,8 @@ export const MEMBERS: Member[] = [
     role: "PhD Scholar",
     photo: dulal.url,
     education: ["Ph.D., Department of Chemistry, IIT Kharagpur (2021–present)"],
-    project: "Protonation and conformation-dependent pKa of the proton-shuttle histidine (His-64) in human carbonic anhydrase",
+    project:
+      "Protonation and conformation-dependent pKa of the proton-shuttle histidine (His-64) in human carbonic anhydrase",
     highlights: ["J. Chem. Theory Comput. 2025", "J. Chem. Sci. 2026", "J. Phys. Chem. B 2023"],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/dulal-mondal-b84250242" },
@@ -85,7 +88,8 @@ export const MEMBERS: Member[] = [
     role: "PhD Scholar",
     photo: sudipti.url,
     education: ["Ph.D., Department of Chemistry, IIT Kharagpur"],
-    project: "Conformation-dependent unbinding of inhibitors from ribonuclease A and dinucleotide reactivity",
+    project:
+      "Conformation-dependent unbinding of inhibitors from ribonuclease A and dinucleotide reactivity",
     highlights: ["Chem. Phys. Impact 2026", "Phys. Chem. Chem. Phys. 2026"],
     socials: [{ kind: "scholar", href: scholarSearch("Sudipti Priyadarsinee") }],
   },
@@ -94,8 +98,14 @@ export const MEMBERS: Member[] = [
     name: "Kriti Shukla",
     role: "PhD Scholar",
     photo: kriti.url,
-    education: ["Ph.D., Department of Chemistry, IIT Kharagpur (2023–present)", "IIT-JAM Chemistry 2020", "UGC Junior Research Fellowship 2022", "INSPIRE Scholar 2017"],
-    project: "Effect of glycosylation on the active-site water network and proton shuttle of human carbonic anhydrase IX",
+    education: [
+      "Ph.D., Department of Chemistry, IIT Kharagpur (2023–present)",
+      "IIT-JAM Chemistry 2020",
+      "UGC Junior Research Fellowship 2022",
+      "INSPIRE Scholar 2017",
+    ],
+    project:
+      "Effect of glycosylation on the active-site water network and proton shuttle of human carbonic anhydrase IX",
     highlights: ["ChemPhysChem 2025", "Teaching Assistant, NPTEL", "Child Scientist Award 2015"],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/kriti-shukla-kgpian" },
@@ -107,7 +117,12 @@ export const MEMBERS: Member[] = [
     name: "Nikil Krishna",
     role: "PhD Scholar",
     photo: nikil.url,
-    education: ["Direct Ph.D., Department of Chemistry, IIT Kharagpur (2026–present)", "Undergraduate research, SASTRA University, Thanjavur", "Summer intern, Chemical Engineering, IIT Dharwad", "GATE AIR 14"],
+    education: [
+      "Direct Ph.D., Department of Chemistry, IIT Kharagpur (2026–present)",
+      "Undergraduate research, SASTRA University, Thanjavur",
+      "Summer intern, Chemical Engineering, IIT Dharwad",
+      "GATE AIR 14",
+    ],
     project: "Computational structural biology, protein engineering and drug design",
     highlights: ["Protein engineering & drug-discovery pipelines", "Python for structural biology"],
     socials: [{ kind: "linkedin", href: "https://www.linkedin.com/in/nikil-krishna-0b2a5b1bb" }],
@@ -129,23 +144,67 @@ export const PI = {
     { value: "100+", label: "invited talks" },
   ],
   timeline: [
-    { year: "1990", title: "B.Sc. Chemistry (Hons.)", place: "Presidency College, University of Calcutta" },
+    {
+      year: "1990",
+      title: "B.Sc. Chemistry (Hons.)",
+      place: "Presidency College, University of Calcutta",
+    },
     { year: "1992", title: "M.S. Chemistry", place: "Indian Institute of Science, Bangalore" },
-    { year: "1996", title: "Ph.D. Physical Chemistry (with Prof. Biman Bagchi)", place: "IISc Bangalore — molecular relaxation in dipolar liquids" },
-    { year: "1995–96", title: "Visiting Fellow", place: "Harish-Chandra Research Institute, Allahabad" },
+    {
+      year: "1996",
+      title: "Ph.D. Physical Chemistry (with Prof. Biman Bagchi)",
+      place: "IISc Bangalore — molecular relaxation in dipolar liquids",
+    },
+    {
+      year: "1995–96",
+      title: "Visiting Fellow",
+      place: "Harish-Chandra Research Institute, Allahabad",
+    },
     { year: "1996–98", title: "Visiting Lecturer", place: "IIT Kharagpur" },
     { year: "1998–2007", title: "Assistant Professor", place: "IIT Kharagpur" },
-    { year: "2000–01", title: "Visiting Fellow", place: "Laboratory of Chemical Physics, NIDDK, NIH, USA (with Gerhard Hummer)" },
+    {
+      year: "2000–01",
+      title: "Visiting Fellow",
+      place: "Laboratory of Chemical Physics, NIDDK, NIH, USA (with Gerhard Hummer)",
+    },
     { year: "2007–11", title: "Associate Professor", place: "IIT Kharagpur" },
-    { year: "2009–10", title: "IUSSTF Fellow & Visiting Scientist", place: "Henry Eyring Center for Theoretical Chemistry, University of Utah" },
+    {
+      year: "2009–10",
+      title: "IUSSTF Fellow & Visiting Scientist",
+      place: "Henry Eyring Center for Theoretical Chemistry, University of Utah",
+    },
     { year: "2011–now", title: "Professor", place: "Department of Chemistry, IIT Kharagpur" },
   ],
-  awards: ["Professor A. K. Chandra Memorial Award (2024)", "INSA Teachers Award", "IUSSTF Fellowship (2009)", "Best Researcher Award, Global Physics Awards (2025)"],
-  interests: ["Rare-event simulation & transition path sampling", "Enzyme catalysis & proton transfer", "Free-energy landscapes & Markov state models", "Machine learning for reaction coordinates", "Glycosylation & protein dynamics", "Liquid-state theory"],
+  awards: [
+    "Professor A. K. Chandra Memorial Award (2024)",
+    "INSA Teachers Award",
+    "IUSSTF Fellowship (2009)",
+    "Best Researcher Award, Global Physics Awards (2025)",
+  ],
+  interests: [
+    "Rare-event simulation & transition path sampling",
+    "Enzyme catalysis & proton transfer",
+    "Free-energy landscapes & Markov state models",
+    "Machine learning for reaction coordinates",
+    "Glycosylation & protein dynamics",
+    "Liquid-state theory",
+  ],
   links: [
-    { kind: "web" as const, label: "IIT KGP profile", href: "http://www.chemistry.iitkgp.ac.in/professor/srabani" },
-    { kind: "scholar" as const, label: "Google Scholar", href: "https://scholar.google.com/scholar?q=Srabani+Taraphder" },
-    { kind: "linkedin" as const, label: "LinkedIn", href: "https://www.linkedin.com/in/srabani-taraphder-b15b0944" },
+    {
+      kind: "web" as const,
+      label: "IIT KGP profile",
+      href: "http://www.chemistry.iitkgp.ac.in/professor/srabani",
+    },
+    {
+      kind: "scholar" as const,
+      label: "Google Scholar",
+      href: "https://scholar.google.com/scholar?q=Srabani+Taraphder",
+    },
+    {
+      kind: "linkedin" as const,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/srabani-taraphder-b15b0944",
+    },
     { kind: "web" as const, label: "Vidwan", href: "https://scholar.irins.org/profile/1503" },
     { kind: "email" as const, label: "Email", href: "mailto:srabani@chem.iitkgp.ac.in" },
   ],
@@ -154,13 +213,15 @@ export const PI = {
 export const COURSES = [
   {
     title: "Introduction to Molecular Thermodynamics",
-    blurb: "Statistical mechanics applied to simple, real-world problems: from molecular models of solids, liquids and gases to their thermodynamic properties.",
+    blurb:
+      "Statistical mechanics applied to simple, real-world problems: from molecular models of solids, liquids and gases to their thermodynamic properties.",
     nptel: "https://nptel.ac.in/courses/104105088",
     playlist: "PLj_Alq7xw30nGQzJLOkdAEkVUq-8NA8V3",
   },
   {
     title: "Elementary Thermodynamics for All",
-    blurb: "A friendly first course in the laws of thermodynamics for learners from any background.",
+    blurb:
+      "A friendly first course in the laws of thermodynamics for learners from any background.",
     nptel: "https://nptel.ac.in/courses/104105365",
     playlist: null,
   },

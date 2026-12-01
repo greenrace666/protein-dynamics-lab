@@ -3,8 +3,13 @@ import { LAB, MEMBERS, PI, COURSES } from "./site-data";
 import { publications } from "./publications";
 
 function siteContext() {
-  const people = MEMBERS.map((m) => `- ${m.name} (${m.role}): ${m.project}. Education: ${m.education.join("; ")}`).join("\n");
-  const pubs = publications.slice(0, 30).map((p) => `- ${p.year} ${p.title} — ${p.venue} (doi:${p.doi})`).join("\n");
+  const people = MEMBERS.map(
+    (m) => `- ${m.name} (${m.role}): ${m.project}. Education: ${m.education.join("; ")}`,
+  ).join("\n");
+  const pubs = publications
+    .slice(0, 30)
+    .map((p) => `- ${p.year} ${p.title} — ${p.venue} (doi:${p.doi})`)
+    .join("\n");
   return `Lab: ${LAB.name}, ${LAB.institute}. Address: ${LAB.address}. Email: ${LAB.email}.
 PI: ${PI.name}, ${PI.title}. ${PI.summary}
 Career: ${PI.timeline.map((t) => `${t.year} ${t.title} at ${t.place}`).join("; ")}.
@@ -15,7 +20,11 @@ Recent publications:\n${pubs}
 Joining: prospective PhD students apply via IIT Kharagpur's regular PhD admission (Department of Chemistry, twice a year, via the ERP admissions portal; requires e.g. CSIR/UGC-NET JRF, GATE or INSPIRE eligibility). Postdocs apply via the IIT KGP Institute Post-Doctoral Fellowship or national schemes (e.g. ANRF N-PDF), after contacting the PI by email. The lab posts no separate openings.`;
 }
 
-export async function answerQuestion(input: { question: string; page: string; history: { role: "user" | "assistant"; content: string }[] }) {
+export async function answerQuestion(input: {
+  question: string;
+  page: string;
+  history: { role: "user" | "assistant"; content: string }[];
+}) {
   try {
     const res = await generateResponse({
       model: "openai/gpt-6-astra",
@@ -31,9 +40,17 @@ export async function answerQuestion(input: { question: string; page: string; hi
         for (const c of item.content) if (c.type === "output_text") text += c.text;
       }
     }
-    return { answer: text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "") || "Sorry, I couldn't come up with an answer.", error: null as string | null };
+    return {
+      answer:
+        text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "") ||
+        "Sorry, I couldn't come up with an answer.",
+      error: null as string | null,
+    };
   } catch (e) {
     console.error("askLab failed", e instanceof GatewayError ? e.code : e);
-    return { answer: "", error: "The assistant is unavailable right now. Please try again in a moment." };
+    return {
+      answer: "",
+      error: "The assistant is unavailable right now. Please try again in a moment.",
+    };
   }
 }

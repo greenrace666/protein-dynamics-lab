@@ -7,7 +7,11 @@ import { SocialLink } from "@/components/site/social-icon";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/pi")({
-  head: () => pageHead("Prof. Srabani Taraphder", "Professor of Chemistry at IIT Kharagpur: education, career, awards, research interests, CV and NPTEL courses."),
+  head: () =>
+    pageHead(
+      "Prof. Srabani Taraphder",
+      "Professor of Chemistry at IIT Kharagpur: education, career, awards, research interests, CV and NPTEL courses.",
+    ),
   component: PiPage,
 });
 
@@ -19,19 +23,39 @@ function PiPage() {
     <div className="mx-auto max-w-6xl px-5 pt-28">
       <section className="grid items-center gap-10 md:grid-cols-2">
         <div className="relative mx-auto w-full max-w-md">
-          <motion.div style={{ rotate: ring }} className="absolute inset-4 -z-10 rounded-full border-[3px] border-dashed border-primary/50" />
+          <motion.div
+            style={{ rotate: ring }}
+            className="absolute inset-4 -z-10 rounded-full border-[3px] border-dashed border-primary/50"
+          />
           <div className="absolute inset-10 -z-10 rounded-full bg-linear-to-br from-primary/50 to-accent/50 blur-2xl" />
-          <motion.img style={{ y }} src={PI.photo} alt={PI.name} className="relative w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]" fetchPriority="high" />
+          <motion.img
+            style={{ y }}
+            src={PI.photo}
+            alt={PI.name}
+            className="relative w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+            fetchPriority="high"
+          />
           <Doodle className="absolute -left-2 bottom-16">rare events expert</Doodle>
         </div>
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">Principal investigator</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            Principal investigator
+          </p>
           <h1 className="mt-2 text-5xl font-bold leading-none sm:text-6xl">{PI.name}</h1>
           <p className="mt-3 text-lg">{PI.title}</p>
           <p className="mt-4 text-muted-foreground">{PI.summary}</p>
-          <div className="mt-5 flex flex-wrap gap-2">{PI.links.map((l) => <SocialLink key={l.href} kind={l.kind} href={l.href} />)}</div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {PI.links.map((l) => (
+              <SocialLink key={l.href} kind={l.kind} href={l.href} />
+            ))}
+          </div>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {PI.stats.map((s) => <div key={s.label} className="glass rounded-2xl p-3 text-center"><div className="font-display text-2xl font-bold">{s.value}</div><div className="text-xs text-muted-foreground">{s.label}</div></div>)}
+            {PI.stats.map((s) => (
+              <div key={s.label} className="glass rounded-2xl p-3 text-center">
+                <div className="font-display text-2xl font-bold">{s.value}</div>
+                <div className="text-xs text-muted-foreground">{s.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -56,25 +80,69 @@ function PiPage() {
 
       <section className="mt-20 grid gap-6 md:grid-cols-2">
         <Reveal className="glass rounded-[2rem] p-6">
-          <h2 className="flex items-center gap-2 text-2xl font-bold"><Award className="size-6 text-pop" /> Honours</h2>
-          <ul className="mt-4 space-y-2">{PI.awards.map((a) => <li key={a} className="rounded-xl bg-muted/60 px-3 py-2">{a}</li>)}</ul>
+          <h2 className="flex items-center gap-2 text-2xl font-bold">
+            <Award className="size-6 text-pop" /> Honours
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {PI.awards.map((a) => (
+              <li key={a} className="rounded-xl bg-muted/60 px-3 py-2">
+                {a}
+              </li>
+            ))}
+          </ul>
         </Reveal>
         <Reveal className="glass rounded-[2rem] p-6">
           <h2 className="text-2xl font-bold">Research interests</h2>
-          <div className="mt-4 flex flex-wrap gap-2">{PI.interests.map((a) => <span key={a} className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-sm">{a}</span>)}</div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {PI.interests.map((a) => (
+              <span
+                key={a}
+                className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-sm"
+              >
+                {a}
+              </span>
+            ))}
+          </div>
         </Reveal>
       </section>
 
       <section className="mt-20">
-        <SectionTitle kicker="Teaching" title="NPTEL courses" sub="Free online courses taught by Prof. Taraphder." />
+        <SectionTitle
+          kicker="Teaching"
+          title="NPTEL courses"
+          sub="Free online courses taught by Prof. Taraphder."
+        />
         <div className="grid gap-6 md:grid-cols-2">
           {COURSES.map((c) => (
             <Reveal key={c.title} className="glass overflow-hidden rounded-[2rem]">
               {c.playlist ? (
-                <div className="aspect-video"><iframe className="h-full w-full" loading="lazy" src={`https://www.youtube-nocookie.com/embed/videoseries?list=${c.playlist}`} title={c.title} allow="encrypted-media; picture-in-picture" allowFullScreen /></div>
-              ) : <div className="grid aspect-video place-items-center bg-linear-to-br from-primary/30 to-accent/40 text-6xl">🌡️</div>}
-              <div className="p-5"><h3 className="text-xl font-bold">{c.title}</h3><p className="mt-1 text-sm text-muted-foreground">{c.blurb}</p>
-                <a className="mt-3 inline-block text-sm font-semibold text-primary" href={c.nptel} target="_blank" rel="noreferrer">Open on NPTEL →</a></div>
+                <div className="aspect-video">
+                  <iframe
+                    className="h-full w-full"
+                    loading="lazy"
+                    src={`https://www.youtube-nocookie.com/embed/videoseries?list=${c.playlist}`}
+                    title={c.title}
+                    allow="encrypted-media; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              ) : (
+                <div className="grid aspect-video place-items-center bg-linear-to-br from-primary/30 to-accent/40 text-6xl">
+                  🌡️
+                </div>
+              )}
+              <div className="p-5">
+                <h3 className="text-xl font-bold">{c.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{c.blurb}</p>
+                <a
+                  className="mt-3 inline-block text-sm font-semibold text-primary"
+                  href={c.nptel}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open on NPTEL →
+                </a>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -83,9 +151,21 @@ function PiPage() {
       <section className="mt-20">
         <SectionTitle kicker="CV" title="Bio-sketch" />
         <div className="glass overflow-hidden rounded-[2rem]" data-lenis-prevent>
-          <iframe title="Bio-sketch of Prof. Srabani Taraphder" loading="lazy" className="h-[70vh] w-full bg-background" src={`https://docs.google.com/viewer?url=${encodeURIComponent(PI.cv)}&embedded=true`} />
+          <iframe
+            title="Bio-sketch of Prof. Srabani Taraphder"
+            loading="lazy"
+            className="h-[70vh] w-full bg-background"
+            src={`https://docs.google.com/viewer?url=${encodeURIComponent(PI.cv)}&embedded=true`}
+          />
         </div>
-        <a href={PI.cv} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold text-primary"><FileText className="size-4" /> Open the PDF</a>
+        <a
+          href={PI.cv}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 inline-flex items-center gap-2 font-semibold text-primary"
+        >
+          <FileText className="size-4" /> Open the PDF
+        </a>
       </section>
     </div>
   );
