@@ -1,0 +1,137 @@
+{
+  "nodes": [
+    {
+      "id": "readme_protein_dynamics_lab_brief",
+      "label": "Protein Dynamics Lab Website Brief",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_srabani_taraphder",
+      "label": "Srabani Taraphder (PI)",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": "https://www.iitkgp.ac.in/assets/bio_sketch/OTYwMjM=.pdf",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_molstar_6fe2_catalytic_site",
+      "label": "Mol* PDB 6FE2 Catalytic-Site Viewer",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "A live Mol* view of PDB 6FE2 focused on the catalytic site, with H-bond interactions and cartoon overlay markers, is required to explain visually what the lab studies rather than relying on long paragraphs."
+    },
+    {
+      "id": "readme_group_photo_parallax_hero",
+      "label": "Group Photo 3D Parallax Hero Carousel",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Background-removed group photos layered with text embeddings and auto horizontal scrolling give the high spatial 3D depth and floating UI the PI asked for."
+    },
+    {
+      "id": "readme_ai_native_site",
+      "label": "AI-Native Searchable and LLM-Readable Site",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "The site must be AI-native and readable by bots and LLMs: UI SDK integration, a contextual AI menu on selected text, command-K search, and machine-readable metadata so assistants and crawlers can consume lab content."
+    },
+    {
+      "id": "readme_modern_frontend_stack",
+      "label": "Modern Frontend Stack (TanStack Start, shadcn, motion, TypeScript, bun)",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "The brief mandates a modern professional stack: TanStack Start (preferred over Next.js), shadcn components, motion for animation, full TypeScript, and bun for all tooling including typecheck, format and lint."
+    }
+  ],
+  "edges": [
+    {
+      "source": "readme_protein_dynamics_lab_brief",
+      "target": "readme_srabani_taraphder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_protein_dynamics_lab_brief",
+      "target": "readme_molstar_6fe2_catalytic_site",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_protein_dynamics_lab_brief",
+      "target": "readme_group_photo_parallax_hero",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_protein_dynamics_lab_brief",
+      "target": "readme_ai_native_site",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_protein_dynamics_lab_brief",
+      "target": "readme_modern_frontend_stack",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_molstar_6fe2_catalytic_site",
+      "target": "readme_srabani_taraphder",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

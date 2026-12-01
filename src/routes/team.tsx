@@ -2,30 +2,58 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { GraduationCap, Microscope } from "lucide-react";
 import { MEMBERS, PI, type Member } from "@/lib/site-data";
-import { Reveal, SectionTitle } from "@/components/site/reveal";
+import { Reveal, SectionTitle, Doodle } from "@/components/site/reveal";
 import { SocialLink } from "@/components/site/social-icon";
 import { pageHead } from "@/lib/seo";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/team")({
-  head: () => pageHead("Team", "PhD scholars and postdoctoral fellows of the Protein Dynamics Laboratory, IIT Kharagpur: education, projects and links."),
+  head: () =>
+    pageHead(
+      "Team",
+      "PhD scholars and postdoctoral fellows of the Protein Dynamics Laboratory, IIT Kharagpur: education, projects and links.",
+    ),
   component: Team,
 });
 
 function Team() {
-  const groups: { title: string; role: Member["role"] }[] = [{ title: "Postdoctoral fellows", role: "Postdoctoral Fellow" }, { title: "PhD scholars", role: "PhD Scholar" }];
+  const groups: { title: string; role: Member["role"] }[] = [
+    { title: "Postdoctoral fellows", role: "Postdoctoral Fellow" },
+    { title: "PhD scholars", role: "PhD Scholar" },
+  ];
   return (
     <div className="mx-auto max-w-6xl px-5 pt-32">
-      <SectionTitle kicker="Team" title="Meet the lab" sub="Chemists, physicists and biologists who love watching molecules move." />
-      <Link to="/pi" className="glass mb-16 flex items-center gap-4 rounded-[2rem] p-4 pr-6 transition hover:-translate-y-1">
-        <img src={PI.photo} alt={PI.name} className="size-20 rounded-full bg-primary/20 object-cover object-top" loading="lazy" />
-        <div className="min-w-0"><p className="font-mono text-xs uppercase tracking-widest text-primary">Group leader</p><p className="truncate font-display text-xl font-bold">{PI.name}</p><p className="text-sm text-muted-foreground">{PI.title}</p></div>
+      <SectionTitle
+        kicker="Team"
+        title="Meet the lab"
+        sub="Chemists, physicists and biologists who love watching molecules move."
+      />
+      <Link
+        to="/pi"
+        className="glass mb-16 flex items-center gap-4 rounded-[2rem] p-4 pr-6 transition hover:-translate-y-1"
+      >
+        <img
+          src={PI.photo}
+          alt={PI.name}
+          className="size-20 rounded-full bg-primary/20 object-cover object-top"
+          loading="lazy"
+        />
+        <div className="min-w-0">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Group leader</p>
+          <p className="truncate font-display text-xl font-bold">{PI.name}</p>
+          <p className="text-sm text-muted-foreground">{PI.title}</p>
+        </div>
       </Link>
       {groups.map((g) => (
-        <section key={g.role} className="mb-16">
-          <h2 className="mb-6 text-3xl font-bold">{g.title}</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {MEMBERS.filter((m) => m.role === g.role).map((m, k) => <Card key={m.slug} m={m} k={k} />)}
+        <section key={g.role} className="mb-20">
+          <h2 className="mb-8 text-3xl font-bold">{g.title}</h2>
+          <div className="space-y-20">
+            {MEMBERS.filter((m) => m.role === g.role).map((m, k) => {
+              // Alternate against the member's position in the full roster, so the
+              // last postdoc and the first PhD scholar do not both get a left portrait.
+              const flip = MEMBERS.indexOf(m) % 2 === 1;
+              return <Card key={m.slug} m={m} flip={flip} />;
+            })}
           </div>
         </section>
       ))}
@@ -33,26 +61,69 @@ function Team() {
   );
 }
 
-function Card({ m, k }: { m: Member; k: number }) {
+/** A journal name becomes a spoken-phrase line: "Paper in <journal>". */
+function describeHighlight(h: string) {
+  return /\d{4}$/.test(h) && /^[A-Z]/.test(h) ? `Paper in ${h}` : h;
+}
+
+/**
+ * One member: the cut-out portrait floats on its own side (alternating left/right
+ * down the page) and the details sit beside it as a bullet list.
+ */
+function Card({ m, flip }: { m: Member; flip: boolean }) {
   return (
-    <Reveal delay={k * 0.06}>
-      <motion.article id={m.slug} whileHover={{ y: -6 }} className="glass flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[2rem]">
-        <div className="relative flex h-64 items-end justify-center overflow-hidden bg-linear-to-b from-primary/25 to-transparent">
-          <div className="grid-paper absolute inset-0 opacity-60" />
-          {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className="relative max-h-[95%] object-contain drop-shadow-xl" />
-            : <div className="relative mb-10 flex size-32 items-center justify-center rounded-full border-2 border-foreground bg-accent font-display text-4xl font-bold text-accent-foreground">{m.name.replace("Dr. ", "").split(" ").map((w) => w[0]).join("")}</div>}
-          <span className="absolute left-4 top-4 rounded-full bg-background/80 px-3 py-1 text-xs font-semibold backdrop-blur">{m.role}</span>
-        </div>
-        <div className="flex flex-1 flex-col p-5">
-          <h3 className="text-xl font-bold">{m.name}</h3>
-          <p className="mt-2 flex gap-2 text-sm"><Microscope className="mt-0.5 size-4 shrink-0 text-primary" />{m.project}</p>
-          <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
-            {m.education.map((e) => <li key={e} className="flex gap-2"><GraduationCap className="mt-0.5 size-4 shrink-0" />{e}</li>)}
+    <Reveal>
+      <article
+        id={m.slug}
+        className="grid scroll-mt-28 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12"
+      >
+        {/* Portrait side — order swapped on alternate rows. */}
+        <motion.div
+          initial={false}
+          whileHover={{ y: -8 }}
+          className={`relative mx-auto w-full max-w-xs ${flip ? "md:order-2" : ""}`}
+        >
+          <div className="absolute inset-4 -z-10 rounded-full bg-primary/25 blur-3xl" />
+          <div className="grid-paper absolute inset-x-0 bottom-0 -z-10 h-3/4 opacity-50 [mask-image:linear-gradient(to_top,black,transparent)]" />
+          <img
+            src={m.photo}
+            alt={m.name}
+            loading="lazy"
+            className="animate-floaty relative w-full drop-shadow-2xl"
+          />
+          <Doodle className={`absolute bottom-4 ${flip ? "right-0" : "left-0"}`}>{m.role}</Doodle>
+        </motion.div>
+
+        {/* Details side. */}
+        <div className={`min-w-0 ${flip ? "md:order-1" : ""}`}>
+          <h3 className="text-3xl font-bold leading-tight">{m.name}</h3>
+          <p className="mt-2 flex items-start gap-2 text-muted-foreground">
+            <Microscope className="mt-1 size-4 shrink-0 text-primary" />
+            {m.project}
+          </p>
+
+          <ul className="mt-5 space-y-2.5">
+            {m.education.map((e) => (
+              <li key={e} className="flex gap-3">
+                <GraduationCap className="mt-1 size-4 shrink-0 text-pop" />
+                <span className="text-sm">{e}</span>
+              </li>
+            ))}
+            {m.highlights.map((h) => (
+              <li key={h} className="flex gap-3">
+                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-pop" />
+                <span className="text-sm text-muted-foreground">{describeHighlight(h)}</span>
+              </li>
+            ))}
           </ul>
-          <div className="mt-3 flex flex-wrap gap-1.5">{m.highlights.map((h) => <span key={h} className="rounded-full bg-muted px-2 py-0.5 text-xs">{h}</span>)}</div>
-          <div className="mt-auto flex flex-wrap gap-2 pt-4">{m.socials.map((s) => <SocialLink key={s.href} kind={s.kind} href={s.href} />)}</div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {m.socials.map((s) => (
+              <SocialLink key={s.href} kind={s.kind} href={s.href} />
+            ))}
+          </div>
         </div>
-      </motion.article>
+      </article>
     </Reveal>
   );
 }

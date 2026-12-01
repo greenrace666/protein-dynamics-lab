@@ -1,0 +1,257 @@
+{
+  "nodes": [
+    {
+      "id": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "label": "Molecular Depth Visual Direction Plan",
+      "file_type": "document",
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Layered glass panels over an interactively animated atom-and-bond background, deep ink-blue dark mode and warm paper light mode with teal and amber accents, plus hand-drawn cartoon markers used only to steer attention, create a visually unique laboratory site while respecting reduced-motion preferences."
+    },
+    {
+      "id": "lovable_plan_visual_direction_2026_11_30_proton_mascot",
+      "label": "\"Proton\" Mascot and Cartoon Markers",
+      "file_type": "concept",
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "lovable_plan_visual_direction_2026_11_30_ask_the_lab_assistant",
+      "label": "\"Ask the Lab\" AI Assistant",
+      "file_type": "concept",
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "A floating assistant plus a contextual menu on selected text (explain, summarise, find related paper) answers from site content through the Lovable AI Gateway so visitors get grounded answers without leaving the page."
+    },
+    {
+      "id": "lovable_plan_visual_direction_2026_11_30_typed_data_content_layer",
+      "label": "Typed Data Files as Single Content Source",
+      "file_type": "rationale",
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "People, publications and research are stored as typed data files so pages, site search and the AI assistant share one source of truth; no database is needed at first."
+    },
+    {
+      "id": "lovable_plan_visual_direction_2026_11_30_foldit_minigame",
+      "label": "In-Browser Protein-Folding Mini-Game (Foldit Alternative)",
+      "file_type": "concept",
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "The Foldit embed was deemed infeasible, so the plan replaces it with an own touch-friendly mini-game: drag amino-acid beads on a grid to bury hydrophobic residues, with a live energy score, levels, a how-to-play guide and cartoon hints."
+    }
+  ],
+  "edges": [
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "readme_protein_dynamics_lab_brief",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "readme_group_photo_parallax_hero",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "readme_molstar_6fe2_catalytic_site",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "readme_srabani_taraphder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "readme_ai_native_site",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "lovable_plan_visual_direction_2026_11_30_proton_mascot",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "lovable_plan_visual_direction_2026_11_30_ask_the_lab_assistant",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "lovable_plan_visual_direction_2026_11_30_typed_data_content_layer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "lovable_plan_visual_direction_2026_11_30_foldit_minigame",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "readme_modern_frontend_stack",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "public_robots_crawler_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+      "target": "public_llms_lab_site_map",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_foldit_minigame",
+      "target": "readme_protein_dynamics_lab_brief",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_ask_the_lab_assistant",
+      "target": "lovable_plan_visual_direction_2026_11_30_typed_data_content_layer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_typed_data_content_layer",
+      "target": "readme_ai_native_site",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lovable_plan_visual_direction_2026_11_30_ask_the_lab_assistant",
+      "target": "readme_ai_native_site",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "chunk1_ai_native_web_presence",
+      "label": "AI-Native and Machine-Readable Web Presence",
+      "nodes": [
+        "readme_ai_native_site",
+        "lovable_plan_visual_direction_2026_11_30_ask_the_lab_assistant",
+        "lovable_plan_visual_direction_2026_11_30_typed_data_content_layer",
+        "public_llms_lab_site_map",
+        "public_robots_crawler_policy"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md"
+    },
+    {
+      "id": "chunk1_website_visual_technical_plan",
+      "label": "Website Visual and Technical Plan",
+      "nodes": [
+        "lovable_plan_visual_direction_2026_11_30_molecular_depth",
+        "readme_group_photo_parallax_hero",
+        "readme_molstar_6fe2_catalytic_site",
+        "readme_modern_frontend_stack",
+        "lovable_plan_visual_direction_2026_11_30_foldit_minigame"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": ".lovable/plan/visual-direction-2026-11-30.md"
+    }
+  ]
+}

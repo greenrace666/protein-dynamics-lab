@@ -2,107 +2,55 @@
 
 create a modern interactive website for my research group. I will provide all the requirements and facts in the following points:
 
-
-
 - Protein Dynamics Laboratory , dr.srabani taraphder
-
-
 
 - current phd students are Kriti shukla , dulal mondal, sudipti priyadarshini , nikil krishna
 
-
-
 - current pdf are nidhi awasthi , akhilesh jaiswar
-
-
 
 - i want the website to have a high spatial 3d depth and floating ui components
 
-
-
 - in the starting home page, a group pic of the lab members should be there , since i need 3d layers and parallax scrolling, i can use a bg-removed pic and can make it interactive and 3d with text embeddings. it shouldalso auto horizontal scroll with smooth transition with multiple photos i will provide
 
-
-
-- off course there should be a dark mode toggle 
-
-
+- off course there should be a dark mode toggle
 
 - i will also submit a logo for the lab
 
-
-
 - scrolling and entire ui/ux experience must be smooth
 
-
-
-- the site must be highly visual showing figures to explain all the text 
-
-
+- the site must be highly visual showing figures to explain all the text
 
 - i am going to provide a list of visually appealing lab websites that caught my attention for various aspects that you can just have a look at their designs for reference but my website must be highly visually unique in theme and structure. all my requirements get first priority.
 
-
-
 https://pujamajumder.iitkgp.ac.in/index.html
-
-
 
 https://one-health-tech-lab-website.lovable.app/
 
-
-
 https://sites.google.com/view/parthapratimjana
-
-
 
 https://qsmlab.github.io/index.html
 
-
-
 https://sites.google.com/view/shubhendupalei/home
-
-
 
 https://mrc.iisc.ac.in/research
 
-
-
 https://hiro.cps.iisc.ac.in/research/
-
-
 
 https://www.stochlab.com/
 
-
-
 https://sites.google.com/view/deshlab
-
-
 
 https://rbcdsai.iitm.ac.in/
 
-
-
 https://scai.iitd.ac.in/
-
-
 
 https://www.minds.iitb.ac.in/
 
-
-
 https://ai4bharat.iitm.ac.in/
-
-
 
 https://ivarlab.iitkgp.ac.in/
 
-
-
 https://cbrl.iitkgp.ac.in/
-
-
 
 https://www.jashlab.org/
 
@@ -116,9 +64,9 @@ https://www.jashlab.org/
 
 - deep research and read and include all the information required to fill the site from all sources
 
-- you can include snippets of information from all subpages to construct the main page 
+- you can include snippets of information from all subpages to construct the main page
 
-- use a lot of widgets , linking to youtube,maps, x.com, linkedin, pdf embed and more 
+- use a lot of widgets , linking to youtube,maps, x.com, linkedin, pdf embed and more
 
 - the site must be perfectly desktop and importantly mobile compatible and elements must not break or overlap in portrait view , but again all requirements must be met in mobile view too as much as possible
 
@@ -130,9 +78,9 @@ https://www.jashlab.org/
 
 - the research page must show figures from the publications of srabani to explain the work. not lengthy paragraphs but probably an interactive visual way to do it with minimal text
 
-- a menu for the PI , must show a floating bg-removed picture of her that ill provide , with all her details and wrok , resume can be found at https://www.iitkgp.ac.in/assets/bio_sketch/OTYwMjM=.pdf  
+- a menu for the PI , must show a floating bg-removed picture of her that ill provide , with all her details and wrok , resume can be found at https://www.iitkgp.ac.in/assets/bio_sketch/OTYwMjM=.pdf
 
-- the website must be rich with all latest information you can find about the people, lab, PI, research, iitkgp 
+- the website must be rich with all latest information you can find about the people, lab, PI, research, iitkgp
 
 - in the publications menu, provide logo included academic links to all publications along with filtering and searching ability similar to https://qsmlab.github.io/pubs.html
 
@@ -142,7 +90,7 @@ https://www.jashlab.org/
 
 - offcouse add plylists of youtube nptel she conducted in PI menu
 
-- embed the foldit game in seperate menu placed at end for the site viewers to play , deep research and explore the possibility of embedding https://github.com/foldit-org/foldit and write the instructions in the prompt if it is properly possbile 
+- embed the foldit game in seperate menu placed at end for the site viewers to play , deep research and explore the possibility of embedding https://github.com/foldit-org/foldit and write the instructions in the prompt if it is properly possbile
 
 - install and use frontend-design,impeccable, web-design-guidelines, modern-web-guidance and other skills to imporve and provide me with best frontend result
 

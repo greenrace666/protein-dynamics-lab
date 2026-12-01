@@ -34,7 +34,10 @@ export function energy(seq: string, path: Cell[]) {
   let e = 0;
   path.forEach((c, i) => {
     if (seq[i] !== "H") return;
-    for (const d of [{ x: 1, y: 0 }, { x: 0, y: 1 }]) {
+    for (const d of [
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+    ]) {
       const j = pos.get(key({ x: c.x + d.x, y: c.y + d.y }));
       if (j !== undefined && seq[j] === "H" && Math.abs(i - j) > 1) e -= 1;
     }
@@ -49,7 +52,10 @@ export function contacts(seq: string, path: Cell[]) {
   const out: [number, number][] = [];
   path.forEach((c, i) => {
     if (seq[i] !== "H") return;
-    for (const d of [{ x: 1, y: 0 }, { x: 0, y: 1 }]) {
+    for (const d of [
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+    ]) {
       const j = pos.get(key({ x: c.x + d.x, y: c.y + d.y }));
       if (j !== undefined && seq[j] === "H" && Math.abs(i - j) > 1) out.push([i, j]);
     }
@@ -67,7 +73,12 @@ export function canPlace(path: Cell[], next: Cell) {
 export function freeNeighbours(path: Cell[], size: number) {
   const last = path[path.length - 1];
   if (!last) return 4;
-  return [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]
+  return [
+    { x: 1, y: 0 },
+    { x: -1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 0, y: -1 },
+  ]
     .map((d) => ({ x: last.x + d.x, y: last.y + d.y }))
     .filter((c) => c.x >= 0 && c.y >= 0 && c.x < size && c.y < size && canPlace(path, c)).length;
 }

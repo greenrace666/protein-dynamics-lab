@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {
+      "id": "public_favicon_lab_logo_mark",
+      "label": "Lab Logo Mark (favicon)",
+      "file_type": "image",
+      "source_file": "public/favicon.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_favicon_protein_trajectory_motif",
+      "label": "Protein Trajectory Motif",
+      "file_type": "concept",
+      "source_file": "public/favicon.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "public_favicon_lab_logo_mark",
+      "target": "public_favicon_protein_trajectory_motif",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "public/favicon.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_favicon_protein_trajectory_motif",
+      "target": "src_assets_fig_his64_his_64_proton_shuttle_residue",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.55,
+      "source_file": "public/favicon.svg",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}
