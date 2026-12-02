@@ -20,6 +20,10 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Agent scratch space and generated knowledge graphs
+.claude/
+graphify-out/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
