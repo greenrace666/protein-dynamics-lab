@@ -204,7 +204,8 @@ export function TeamCarousel() {
           <img
             src={m.photo}
             alt={duplicate ? "" : m.name}
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             className="max-h-full transition duration-500 group-hover:-translate-y-2 group-hover:scale-105"
           />
         ) : (

@@ -14,7 +14,7 @@ import atoms from "@/assets/atoms.webp";
 import poster from "@/assets/poster.webp";
 import { Doodle } from "./reveal";
 
-const SLIDES = [
+export const HERO_SLIDES = [
   {
     bg: lab,
     word: "PROTEIN",
@@ -59,11 +59,11 @@ export function HeroCarousel() {
   }, []);
   useEffect(() => {
     if (!playing) return;
-    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 6000);
+    const t = setInterval(() => setI((v) => (v + 1) % HERO_SLIDES.length), 6000);
     return () => clearInterval(t);
   }, [playing]);
 
-  const slide = SLIDES[i] ?? SLIDES[0]!;
+  const slide = HERO_SLIDES[i] ?? HERO_SLIDES[0]!;
   return (
     <section
       className="relative isolate flex h-[92svh] min-h-[560px] flex-col overflow-hidden rounded-b-[2.5rem] bg-hero [perspective:1200px]"
@@ -94,6 +94,8 @@ export function HeroCarousel() {
               alt={slide.alt}
               style={{ x: bgX, y: bgY, scale: 1.06 }}
               className="absolute inset-0 h-full w-full object-cover opacity-60 dark:opacity-40"
+              loading="eager"
+              decoding="async"
               fetchPriority="high"
             />
           ) : (
@@ -144,7 +146,11 @@ export function HeroCarousel() {
           <img
             src={group}
             alt="Members of the Protein Dynamics Laboratory"
+            width={687}
+            height={267}
             className="h-full max-h-[clamp(14rem,58svh,44rem)] w-auto max-w-[100vw] object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]"
+            loading="eager"
+            decoding="async"
             fetchPriority="high"
           />
         </motion.div>
@@ -168,11 +174,11 @@ export function HeroCarousel() {
               type="button"
               className="rounded-full p-2 hover:bg-muted"
               aria-label="Previous slide"
-              onClick={() => setI((v) => (v - 1 + SLIDES.length) % SLIDES.length)}
+              onClick={() => setI((v) => (v - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
             >
               <ChevronLeft className="size-4" />
             </button>
-            {SLIDES.map((s, k) => (
+            {HERO_SLIDES.map((s, k) => (
               <button
                 key={s.word}
                 type="button"
@@ -186,7 +192,7 @@ export function HeroCarousel() {
               type="button"
               className="rounded-full p-2 hover:bg-muted"
               aria-label="Next slide"
-              onClick={() => setI((v) => (v + 1) % SLIDES.length)}
+              onClick={() => setI((v) => (v + 1) % HERO_SLIDES.length)}
             >
               <ChevronRight className="size-4" />
             </button>

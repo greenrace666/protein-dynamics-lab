@@ -6,6 +6,7 @@ import { resolveCitation } from "@/lib/citations";
 import { publications } from "@/lib/publications";
 import { Reveal, SectionTitle, Doodle } from "@/components/site/reveal";
 import { pageHead } from "@/lib/seo";
+import { preloadImages } from "@/lib/image-preload";
 import poster from "@/assets/poster.webp";
 import poster2 from "@/assets/poster2.webp";
 import poster3 from "@/assets/poster3.webp";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/research")({
     pageHead(
       "Research",
       "Visual tour of our research: proton transfer in carbonic anhydrase, glycosylation of CA IX, active-site water networks and inhibitor unbinding.",
+      { links: researchImagePreloads() },
     ),
   component: Research,
 });
@@ -25,6 +27,33 @@ const PIPE = [
   { t: "Rare events", d: "Transition path sampling" },
   { t: "Landscape", d: "Free energy & Markov states" },
   { t: "Learn", d: "ML reaction coordinates" },
+];
+
+const POSTERS = [
+  {
+    src: poster,
+    title: "WATOC 2025, Oslo",
+    sub: "Effect of glycosylation on the conformational dynamics of the catalytic domain of human carbonic anhydrase IX",
+    alt: "Poster: effect of glycosylation on human carbonic anhydrase IX",
+    width: 1400,
+    height: 1943,
+  },
+  {
+    src: poster2,
+    title: "The enzyme mechanism of human carbonic anhydrase II",
+    sub: "Tanmoy Kumar Paul & Srabani Taraphder",
+    alt: "Poster: enzyme mechanism of human carbonic anhydrase II, intramolecular proton transfer",
+    width: 1400,
+    height: 2017,
+  },
+  {
+    src: poster3,
+    title: "Long-range hydrogen transfer in proteins",
+    sub: "L. Roy & S. Taraphder",
+    alt: "Poster: long range hydrogen transfer in proteins and hydrogen bond networks",
+    width: 1400,
+    height: 1956,
+  },
 ];
 
 function Research() {
@@ -62,29 +91,18 @@ function Research() {
           sub="Embedded whole — click any poster to open it full-size."
         />
         <div className="grid gap-8 lg:grid-cols-3">
-          {[
-            {
-              src: poster,
-              title: "WATOC 2025, Oslo",
-              sub: "Effect of glycosylation on the conformational dynamics of the catalytic domain of human carbonic anhydrase IX",
-              alt: "Poster: effect of glycosylation on human carbonic anhydrase IX",
-            },
-            {
-              src: poster2,
-              title: "The enzyme mechanism of human carbonic anhydrase II",
-              sub: "Tanmoy Kumar Paul & Srabani Taraphder",
-              alt: "Poster: enzyme mechanism of human carbonic anhydrase II, intramolecular proton transfer",
-            },
-            {
-              src: poster3,
-              title: "Long-range hydrogen transfer in proteins",
-              sub: "L. Roy & S. Taraphder",
-              alt: "Poster: long range hydrogen transfer in proteins and hydrogen bond networks",
-            },
-          ].map((p) => (
+          {POSTERS.map((p) => (
             <figure key={p.title} className="glass overflow-hidden rounded-[2rem]">
               <a href={p.src} target="_blank" rel="noreferrer" className="block">
-                <img src={p.src} alt={p.alt} loading="lazy" className="w-full" />
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  width={p.width}
+                  height={p.height}
+                  loading="eager"
+                  decoding="async"
+                  className="w-full"
+                />
               </a>
               <figcaption className="px-5 py-4">
                 <span className="block font-semibold">{p.title}</span>
@@ -122,7 +140,8 @@ function Story({ theme, flip }: { theme: Theme; flip: boolean }) {
                 <img
                   src={step.fig}
                   alt={step.caption}
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   className="aspect-[4/3] w-full rounded-[1.5rem] bg-white object-contain"
                 />
                 <figcaption className="px-3 pb-2 pt-3 text-sm">
@@ -166,7 +185,8 @@ function Story({ theme, flip }: { theme: Theme; flip: boolean }) {
               <img
                 src={s.fig}
                 alt=""
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="h-full w-full bg-white object-cover"
               />
             </button>
@@ -205,4 +225,16 @@ function Story({ theme, flip }: { theme: Theme; flip: boolean }) {
       </Reveal>
     </section>
   );
+}
+
+/** Every image shown on /research, preloaded in the initial HTML. */
+function researchImagePreloads() {
+  return [
+    ...preloadImages([
+      ...THEMES.flatMap((t) => t.steps.map((s) => s.fig)),
+      ...POSTERS.map((p) => p.src),
+    ]),
+    // External structure renders (RCSB CDN) used in the inhibitor theme.
+    { rel: "preconnect" as const, href: "https://cdn.rcsb.org" },
+  ];
 }

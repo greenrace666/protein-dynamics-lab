@@ -1,11 +1,11 @@
-import his64 from "@/assets/fig-his64.jpg";
-import fluct from "@/assets/fig-fluct.jpg";
-import fes from "@/assets/fig-fes.jpg";
-import water from "@/assets/fig-water.jpg";
-import glycan from "@/assets/fig-glycan.jpg";
-import glywater from "@/assets/fig-glywater.jpg";
-import rare from "@/assets/fig-rare.jpg";
-import hbonds from "@/assets/fig-hbonds.jpg";
+import his64 from "@/assets/fig-his64.webp";
+import fluct from "@/assets/fig-fluct.webp";
+import fes from "@/assets/fig-fes.webp";
+import water from "@/assets/fig-water.webp";
+import glycan from "@/assets/fig-glycan.webp";
+import glywater from "@/assets/fig-glywater.webp";
+import rare from "@/assets/fig-rare.webp";
+import hbonds from "@/assets/fig-hbonds.webp";
 import { CITATIONS, type Citation } from "@/lib/citations";
 
 export type Theme = {

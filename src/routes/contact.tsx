@@ -63,7 +63,6 @@ function Contact() {
         <Reveal className="glass overflow-hidden rounded-[2rem]">
           <iframe
             title="Map of the Department of Chemistry, IIT Kharagpur"
-            loading="lazy"
             className="h-80 w-full lg:h-full lg:min-h-80"
             referrerPolicy="no-referrer-when-downgrade"
             src={`https://www.google.com/maps/embed?pb=!1m4!2m1!1s${LAB.mapLatLng}!5e0!6i18`}

@@ -20,3 +20,11 @@
   [headers.values]
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Embedder-Policy = "require-corp"
+
+# Build-time hashed static assets (Vite emits immutable filenames under /assets).
+# Cache them forever in the browser + CDN: repeat visits and subsequent pages
+# never re-download an image once it has been preloaded once.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

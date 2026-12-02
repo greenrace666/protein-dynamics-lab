@@ -5,6 +5,7 @@ import { MEMBERS, PI, type Member } from "@/lib/site-data";
 import { Reveal, SectionTitle, Doodle } from "@/components/site/reveal";
 import { SocialLink } from "@/components/site/social-icon";
 import { pageHead } from "@/lib/seo";
+import { preloadImages } from "@/lib/image-preload";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/team")({
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/team")({
     pageHead(
       "Team",
       "PhD scholars and postdoctoral fellows of the Protein Dynamics Laboratory, IIT Kharagpur: education, projects and links.",
+      { links: preloadImages([PI.photo, ...MEMBERS.map((m) => m.photo)]) },
     ),
   component: Team,
 });
@@ -35,8 +37,12 @@ function Team() {
         <img
           src={PI.photo}
           alt={PI.name}
+          width={751}
+          height={900}
           className="size-20 rounded-full bg-primary/20 object-cover object-top"
-          loading="lazy"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
         />
         <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">Group leader</p>
@@ -88,7 +94,8 @@ function Card({ m, flip }: { m: Member; flip: boolean }) {
           <img
             src={m.photo}
             alt={m.name}
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             className="animate-floaty relative w-full drop-shadow-2xl"
           />
         </motion.div>

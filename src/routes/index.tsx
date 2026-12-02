@@ -1,24 +1,57 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, PlayCircle } from "lucide-react";
+import { ArrowRight, Loader2, MapPin, PlayCircle } from "lucide-react";
 import { lazy, Suspense } from "react";
-import { HeroCarousel } from "@/components/site/hero-carousel";
+import { HeroCarousel, HERO_SLIDES } from "@/components/site/hero-carousel";
 import { Reveal, SectionTitle, Doodle } from "@/components/site/reveal";
 import { TeamCarousel } from "@/components/site/team-carousel";
 import { THEMES } from "@/lib/research";
 import { publications } from "@/lib/publications";
-import { PI, COURSES, LAB } from "@/lib/site-data";
+import { PI, COURSES, LAB, MEMBERS } from "@/lib/site-data";
 import { pageHead } from "@/lib/seo";
+import { preloadImages } from "@/lib/image-preload";
+import { preloadMolstar, molstarPreloadLinks, MOLSTAR_PDB } from "@/lib/molstar-preload";
 import { ClientOnly } from "@tanstack/react-router";
+import groupPhoto from "@/assets/group.webp";
 
+// Load the heavy Mol* chunk + PDB structure in parallel with everything else,
+// awaited by React.lazy below instead of triggered only after scroll-into-view.
 const MolstarViewer = lazy(() =>
-  import("@/components/site/molstar-viewer").then((m) => ({ default: m.MolstarViewer })),
+  preloadMolstar().then((m) => ({ default: m.MolstarViewer })),
 );
+
+/** Non-empty loading shell while the preloaded Mol* chunk + PDB resolve. */
+function MolstarFallback() {
+  return (
+    <div className="glass flex aspect-[16/10] items-center justify-center gap-3 rounded-[2rem] text-muted-foreground">
+      <Loader2 className="size-6 animate-spin" />
+      <p className="text-sm">Folding PDB {MOLSTAR_PDB.toUpperCase()} into view…</p>
+    </div>
+  );
+}
+
+// Warm the molstar chunk + structure data immediately on the client.
+if (typeof window !== "undefined") void preloadMolstar().catch(() => {});
+
+/** Every image rendered on `/`, discovered in the initial HTML. */
+function homeImagePreloads() {
+  // LCP hero image + group photo first, then everything else; de-duplicated.
+  return preloadImages([
+    ...HERO_SLIDES.map((s) => s.bg),
+    groupPhoto,
+    PI.photo,
+    ...MEMBERS.map((m) => m.photo),
+    ...THEMES.map((t) => t.steps[0]?.fig),
+  ]);
+}
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Home",
       "Prof. Srabani Taraphder's Protein Dynamics Laboratory at IIT Kharagpur simulates enzyme dynamics, proton transfer and rare events in proteins.",
+      {
+        links: [...homeImagePreloads(), ...molstarPreloadLinks(MOLSTAR_PDB)],
+      },
     ),
   component: Index,
 });
@@ -35,8 +68,8 @@ function Index() {
           title="Step inside an enzyme's active site"
           sub="Spin, zoom and tap the tour. This is human carbonic anhydrase IX (PDB 6FE2), a cancer-linked enzyme our group studies."
         />
-        <ClientOnly fallback={<div className="glass aspect-[16/10] rounded-[2rem]" />}>
-          <Suspense fallback={<div className="glass aspect-[16/10] rounded-[2rem]" />}>
+        <ClientOnly fallback={<MolstarFallback />}>
+          <Suspense fallback={<MolstarFallback />}>
             <MolstarViewer />
           </Suspense>
         </ClientOnly>
@@ -56,7 +89,8 @@ function Index() {
                   <img
                     src={t.steps[0]?.fig}
                     alt={t.steps[0]?.caption ?? ""}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -76,7 +110,10 @@ function Index() {
           <img
             src={PI.photo}
             alt={PI.name}
-            loading="lazy"
+            width={751}
+            height={900}
+            loading="eager"
+            decoding="async"
             className="animate-floaty w-full drop-shadow-2xl"
           />
           <Doodle className="absolute -right-2 top-6">the PI</Doodle>

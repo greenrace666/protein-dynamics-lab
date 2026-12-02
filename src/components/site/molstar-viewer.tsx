@@ -21,6 +21,7 @@ import { RuntimeContext } from "molstar/lib/mol-task";
 import { ParamDefinition as PD } from "molstar/lib/mol-util/param-definition";
 import { HydrogenBondsProvider } from "molstar/lib/mol-model-props/computed/interactions/hydrogen-bonds";
 import { MetalCoordinationProvider } from "molstar/lib/mol-model-props/computed/interactions/metal";
+import { chainUrl, preloadMolstarData } from "@/lib/molstar-preload";
 import "molstar/build/viewer/molstar.css";
 
 type Step = {
@@ -70,8 +71,6 @@ type Rgb = { r: number; g: number; b: number };
 const CHAIN = "A";
 const METAL = { chain: CHAIN, num: 301 };
 const METAL_GOLD = Color.fromRgb(255, 196, 64);
-const chainUrl = (id: string) =>
-  `https://www.ebi.ac.uk/pdbe/model-server/v1/${id.toLowerCase()}/atoms?encoding=mmcif`;
 
 // Molstar clips geometry with near/far planes that follow the camera. When the
 // camera zooms tightly onto a small selection, the far plane (cameraDistance +
@@ -179,7 +178,7 @@ const STEP_ARTIFACT_TAG = "tour-step";
 export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tour?: Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const plugin = useRef<MolstarPlugin | null>(null);
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("loading");
   const [active, setActive] = useState<string>(tour[0]?.id ?? "");
   const wrap = useRef<HTMLDivElement>(null);
   const zoomTimer = useRef<number | null>(null);
@@ -370,23 +369,10 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
     };
   }, []);
 
-  // Lazily create the native viewer once the component scrolls into view.
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (e) => {
-        if (e[0]?.isIntersecting) {
-          setState((s) => (s === "idle" ? "loading" : s));
-          io.disconnect();
-        }
-      },
-      { rootMargin: "200px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
+  // Create the native viewer immediately on mount. The molstar chunk and the
+  // PDB structure are preloaded ahead of time (see `@/lib/molstar-preload`),
+  // so there is no scroll-then-wait gap; `wrap` is no longer gated on
+  // IntersectionObserver. We still require `state === "loading"`.
   useEffect(() => {
     if (state !== "loading" || !ref.current) return;
     let cancelled = false;
@@ -431,11 +417,25 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
       });
 
       // Native structure loading: mmCIF → trajectory → model → structure.
-      const data = await p.builders.data.download(
-        { url: chainUrl(pdb), isBinary: false },
-        { state: { isGhost: true } },
-      );
-      if (cancelled) return;
+      // The mmCIF was preloaded in parallel with this chunk; reuse it. Fall
+      // back to Molstar's own downloader if the eager fetch failed.
+      const data = await (async () => {
+        try {
+          const cif = await preloadMolstarData(pdb);
+          if (cancelled) return null;
+          return await p.builders.data.rawData(
+            { data: cif, label: `${pdb} mmCIF` },
+            { state: { isGhost: true } },
+          );
+        } catch {
+          if (cancelled) return null;
+          return await p.builders.data.download(
+            { url: chainUrl(pdb), isBinary: false },
+            { state: { isGhost: true } },
+          );
+        }
+      })();
+      if (cancelled || !data) return;
       const trajectory = await p.builders.structure.parseTrajectory(data, "mmcif");
       if (cancelled) return;
       const model = await p.builders.structure.createModel(trajectory, { modelIndex: 0 });

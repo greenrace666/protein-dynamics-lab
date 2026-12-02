@@ -5,12 +5,14 @@ import { PI, COURSES } from "@/lib/site-data";
 import { Reveal, SectionTitle, Doodle } from "@/components/site/reveal";
 import { SocialLink } from "@/components/site/social-icon";
 import { pageHead } from "@/lib/seo";
+import { preloadImages } from "@/lib/image-preload";
 
 export const Route = createFileRoute("/pi")({
   head: () =>
     pageHead(
       "Prof. Srabani Taraphder",
       "Professor of Chemistry at IIT Kharagpur: education, career, awards, research interests, CV and NPTEL courses.",
+      { links: preloadImages([PI.photo]) },
     ),
   component: PiPage,
 });
@@ -32,7 +34,11 @@ function PiPage() {
             style={{ y }}
             src={PI.photo}
             alt={PI.name}
+            width={751}
+            height={900}
             className="relative w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+            loading="eager"
+            decoding="async"
             fetchPriority="high"
           />
           <Doodle className="absolute -left-2 bottom-16">Dr.Srabani Taraphder </Doodle>
