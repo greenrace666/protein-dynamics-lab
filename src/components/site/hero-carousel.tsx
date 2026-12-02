@@ -124,12 +124,12 @@ export function HeroCarousel() {
 
       <motion.div
         style={{ x: fgX, rotateY: rotY, rotateX: rotX, y: scrollFg }}
-        className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-none justify-center px-4 [transform-style:preserve-3d]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto flex w-full max-w-full justify-center px-4 pb-40 sm:pb-0 [transform-style:preserve-3d]"
       >
         <img
           src={group}
           alt="Members of the Protein Dynamics Laboratory"
-          className="h-auto max-h-[92svh] w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]"
+          className="h-auto max-h-[45svh] w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)] sm:max-h-[92svh]"
           fetchPriority="high"
         />
       </motion.div>
@@ -141,7 +141,7 @@ export function HeroCarousel() {
         <Doodle className="animate-floaty">hi, we simulate enzymes!</Doodle>
       </motion.div>
 
-      <div className="absolute inset-x-0 bottom-5 z-10 flex flex-col items-center gap-3 px-4">
+      <div className="absolute inset-x-0 bottom-5 z-20 flex flex-col items-center gap-3 bg-linear-to-t from-background/90 via-background/40 to-transparent px-4 pt-8">
         <AnimatePresence mode="wait">
           <motion.p
             key={slide.sub}
