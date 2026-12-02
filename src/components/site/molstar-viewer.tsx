@@ -2,6 +2,27 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Loader2, RotateCcw } from "lucide-react";
 
+// Native Mol* (molstar) — no custom label rendering, no hand-rolled projection.
+import { createPluginUI } from "molstar/lib/mol-plugin-ui";
+import { renderReact18 } from "molstar/lib/mol-plugin-ui/react18";
+import { DefaultPluginUISpec } from "molstar/lib/mol-plugin-ui/spec";
+import { PluginConfig } from "molstar/lib/mol-plugin/config";
+import type { PluginUIContext } from "molstar/lib/mol-plugin-ui/context";
+import type { PluginUISpec } from "molstar/lib/mol-plugin-ui/spec";
+import { MolScriptBuilder as MS } from "molstar/lib/mol-script/language/builder";
+import type { Expression } from "molstar/lib/mol-script/language/expression";
+import { StructureElement } from "molstar/lib/mol-model/structure";
+import type { Structure } from "molstar/lib/mol-model/structure";
+import { Color } from "molstar/lib/mol-util/color";
+import { Vec3 } from "molstar/lib/mol-math/linear-algebra";
+import { InteractionsRepresentationProvider } from "molstar/lib/mol-model-props/computed/representations/interactions";
+import { InteractionsProvider } from "molstar/lib/mol-model-props/computed/interactions";
+import { RuntimeContext } from "molstar/lib/mol-task";
+import { ParamDefinition as PD } from "molstar/lib/mol-util/param-definition";
+import { HydrogenBondsProvider } from "molstar/lib/mol-model-props/computed/interactions/hydrogen-bonds";
+import { MetalCoordinationProvider } from "molstar/lib/mol-model-props/computed/interactions/metal";
+import "molstar/build/viewer/molstar.css";
+
 type Step = {
   id: string;
   label: string;
@@ -43,77 +64,12 @@ export const TOUR: Step[] = [
   },
 ];
 
-declare global {
-  interface Window {
-    PDBeMolstarPlugin?: new () => PdbePlugin;
-  }
-}
-type Column<T> = { value: (row: number) => T };
-type StructureData = {
-  units: Array<{
-    elements: ArrayLike<number>;
-    model: {
-      atomicHierarchy: {
-        atoms: { auth_atom_id: Column<string>; auth_comp_id: Column<string> };
-        residues: { auth_seq_id: Column<number> };
-        chains: { auth_asym_id: Column<string> };
-        residueAtomSegments: { index: ArrayLike<number> };
-        chainAtomSegments: { index: ArrayLike<number> };
-      };
-    };
-    conformation: { position: (element: number, out: number[]) => unknown };
-  }>;
-};
-type RepCell = {
-  transform?: { ref?: string };
-  params?: { values?: { type?: { name?: string; params?: Record<string, unknown> } } };
-  obj?: { data?: StructureData };
-};
-type PdbePlugin = {
-  render: (el: HTMLElement, o: Record<string, unknown>) => Promise<void> | void;
-  events: { loadComplete: { subscribe: (f: (ok: boolean) => void) => void } };
-  visual: {
-    select: (o: Record<string, unknown>) => Promise<void>;
-    clearSelection: () => Promise<void>;
-    reset: (o: Record<string, unknown>) => Promise<void>;
-  };
-  /** Underlying Molstar plugin instance (present in pdbe-molstar 3.x). */
-  plugin?: {
-    canvas3d?: {
-      setProps: (props: {
-        cameraClipping?: { far?: boolean; minNear?: number; radius?: number };
-      }) => void;
-      camera?: {
-        getSnapshot: () => {
-          position: [number, number, number];
-          target: [number, number, number];
-          [key: string]: unknown;
-        } | null;
-        project: (out: number[], point: [number, number, number]) => number[];
-      } | null;
-      requestCameraReset?: (opts: { snapshot: unknown; durationMs?: number }) => void;
-    } | null;
-    managers?: {
-      structure: {
-        hierarchy: {
-          current: {
-            structures: Array<{ components: Array<{ cell?: RepCell }> }>;
-          };
-        };
-      };
-    };
-  } | null;
-};
-
 type Rgb = { r: number; g: number; b: number };
-type LabelSpec = { key: string; chain: string; num: number; color: Rgb };
-type LabelPoint = LabelSpec & { text: string; x: number; y: number; z: number };
 
-// One catalytic domain (chain A) is the subject; the other three chains stay in
-// the frame as faint ghosts so the tetramer reads as context, not clutter.
+// Single coloured chain: only the catalytic domain (chain A) is shown.
 const CHAIN = "A";
-const GHOST_CHAINS = ["B", "C", "D"];
 const METAL = { chain: CHAIN, num: 301 };
+const METAL_GOLD = Color.fromRgb(255, 196, 64);
 const chainUrl = (id: string) =>
   `https://www.ebi.ac.uk/pdbe/model-server/v1/${id.toLowerCase()}/atoms?encoding=mmcif`;
 
@@ -123,300 +79,298 @@ const chainUrl = (id: string) =>
 // `minNear` (default 5) also cuts close geometry. Turn distance culling off and
 // widen the clip slab (smaller `radius` => larger clip distance) so the whole
 // chain stays visible, even when we dive into the active site.
-export const CAMERA_CLIPPING = { far: false, minNear: 0.5, radius: 45 };
-export function reduceClipping(p: PdbePlugin) {
-  p.plugin?.canvas3d?.setProps({ cameraClipping: CAMERA_CLIPPING });
+export const CAMERA_CLIPPING = { far: false, minNear: 0.5, radius: 100 };
+
+import type { Canvas3D } from "molstar/lib/mol-canvas3d/canvas3d";
+
+// `reduceClipping` accepts a native Molstar `PluginContext`/`PluginUIContext`
+// (`plugin.canvas3d`) as well as PDBe-style `{ plugin: { canvas3d } }` wrappers.
+type ClippingPlugin = {
+  canvas3d?: Canvas3D | null | undefined;
+  plugin?: { canvas3d?: Canvas3D | null | undefined } | null | undefined;
+};
+
+function canvas3dOf(p: ClippingPlugin): Canvas3D | null | undefined {
+  return p.canvas3d ?? p.plugin?.canvas3d;
+}
+
+export function reduceClipping(p: ClippingPlugin) {
+  canvas3dOf(p)?.setProps({ cameraClipping: CAMERA_CLIPPING });
 }
 
 // Molstar frames a selection very tightly (minRadius 5 Å). A step focuses on a
 // handful of atoms, so gently pull the camera back to keep the surrounding
-// cartoon — and the residue labels — in frame.
-export function zoomOut(p: PdbePlugin, factor = 2.3) {
-  const canvas = p.plugin?.canvas3d;
-  const camera = canvas?.camera;
-  const snapshot = camera?.getSnapshot();
+// cartoon — and the native residue labels — in frame.
+export function zoomOut(p: ClippingPlugin, factor = 2.3) {
+  const canvas = canvas3dOf(p);
+  const snapshot = canvas?.camera?.getSnapshot();
   if (!canvas?.requestCameraReset || !snapshot) return;
-  const { position, target } = snapshot;
-  const dx = position[0] - target[0];
-  const dy = position[1] - target[1];
-  const dz = position[2] - target[2];
+  const position = snapshot.position;
+  const target = snapshot.target;
+  const dx = (position[0] ?? 0) - (target[0] ?? 0);
+  const dy = (position[1] ?? 0) - (target[1] ?? 0);
+  const dz = (position[2] ?? 0) - (target[2] ?? 0);
   if (!dx && !dy && !dz) return;
+  const newPosition = Vec3.clone(target);
+  newPosition[0] = (target[0] ?? 0) + dx * factor;
+  newPosition[1] = (target[1] ?? 0) + dy * factor;
+  newPosition[2] = (target[2] ?? 0) + dz * factor;
   canvas.requestCameraReset({
-    snapshot: {
-      ...snapshot,
-      position: [target[0] + dx * factor, target[1] + dy * factor, target[2] + dz * factor] as [
-        number,
-        number,
-        number,
-      ],
-    },
+    snapshot: { ...snapshot, position: newPosition },
     durationMs: 350,
   });
 }
 
-// Molstar's own label representation writes depth, so labels disappear behind
-// the cartoon and stack on top of one another. We draw the callouts as HTML
-// instead, projected from the atom positions, so they stay crisp and readable.
-export function labelScreenOffsets(n: number): [number, number][] {
-  const spread: [number, number][] = [
-    [-74, -66],
-    [74, -66],
-    [-108, -110],
-    [108, -110],
-  ];
-  if (n === 0) return [];
-  if (n === 1) return [[0, -72]];
-  return Array.from({ length: n }, (_, i) => spread[i % spread.length] ?? [0, -72]);
-}
+const toColor = (c: Rgb): Color => Color.fromRgb(c.r, c.g, c.b);
 
-function resolveLabelPoints(p: PdbePlugin, specs: LabelSpec[]): LabelPoint[] {
-  const components =
-    p.plugin?.managers?.structure.hierarchy.current.structures[0]?.components ?? [];
-  const points: LabelPoint[] = [];
-
-  for (const spec of specs) {
-    let resolved = false;
-    for (const component of components) {
-      if (resolved) break;
-      for (const unit of component.cell?.obj?.data?.units ?? []) {
-        const ah = unit.model.atomicHierarchy;
-        let chosen = -1;
-        let fallback = -1;
-        let comp = "";
-        for (let i = 0; i < unit.elements.length; i++) {
-          const el = unit.elements[i];
-          if (el === undefined) continue;
-          const ri = ah.residueAtomSegments.index[el];
-          const ci = ah.chainAtomSegments.index[el];
-          if (ri === undefined || ci === undefined) continue;
-          if (ah.residues.auth_seq_id.value(ri) !== spec.num) continue;
-          if (ah.chains.auth_asym_id.value(ci) !== spec.chain) continue;
-          fallback = el;
-          comp = ah.atoms.auth_comp_id.value(el);
-          if (ah.atoms.auth_atom_id.value(el) === "CA" || comp === "ZN") {
-            chosen = el;
-            break;
-          }
-        }
-        const el = chosen >= 0 ? chosen : fallback;
-        if (el < 0) continue;
-        if (!comp) comp = ah.atoms.auth_comp_id.value(el);
-        const pos = [0, 0, 0];
-        unit.conformation.position(el, pos);
-        points.push({
-          ...spec,
-          text: `${comp} ${spec.num}`,
-          x: pos[0] ?? 0,
-          y: pos[1] ?? 0,
-          z: pos[2] ?? 0,
-        });
-        resolved = true;
-        break;
-      }
-    }
-  }
-  return points;
-}
-
-const JS = "https://cdn.jsdelivr.net/npm/pdbe-molstar@3.3.0/build/pdbe-molstar-plugin.js";
-const CSS = "https://cdn.jsdelivr.net/npm/pdbe-molstar@3.3.0/build/pdbe-molstar.css";
-
-function load() {
-  if (window.PDBeMolstarPlugin) return Promise.resolve();
-  if (!document.querySelector(`link[href="${CSS}"]`)) {
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = CSS;
-    document.head.appendChild(l);
-  }
-  return new Promise<void>((res, rej) => {
-    const ex = document.querySelector<HTMLScriptElement>(`script[src="${JS}"]`);
-    if (ex) {
-      ex.addEventListener("load", () => res());
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = JS;
-    s.async = true;
-    s.onload = () => res();
-    s.onerror = () => rej(new Error("load"));
-    document.body.appendChild(s);
+// Native Mol* selection: author chain + author residue number.
+function residueExpression(chain: string, num: number): Expression {
+  return MS.struct.generator.atomGroups({
+    "chain-test": MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_asym_id(), chain]),
+    "residue-test": MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_seq_id(), num]),
   });
 }
 
+function chainExpression(chains: string[]): Expression {
+  return MS.struct.generator.atomGroups({
+    "chain-test": MS.core.logic.or(
+      chains.map((c) => MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_asym_id(), c])),
+    ),
+  });
+}
+
+// Native Mol* 3D label (`StructureSelectionsLabel3D`, added by
+// `StructureMeasurementManager.addLabel`). No DOM overlay, no custom projection.
+const TOUR_LABEL_TAG = "tour-label";
+
+// `applyStep` always starts a fresh transaction; PDBe-style plugins are gone.
+type MolstarPlugin = PluginUIContext;
+
+function getStructure(p: MolstarPlugin): Structure | undefined {
+  return p.managers.structure.hierarchy.current.structures[0]?.cell.obj?.data;
+}
+
+async function removeByTag(p: MolstarPlugin, tag: string, refs: string[]) {
+  // Prefer explicit refs we tracked…
+  for (const ref of refs.splice(0)) {
+    try {
+      await p.build().delete(ref).commit();
+    } catch {
+      /* cell already gone */
+    }
+  }
+  // …and sweep anything tagged, in case state moved under us.
+  try {
+    const cells = p.state.data.selectQ((q) => q.root.subtree().withTag(tag));
+    for (const cell of cells) {
+      try {
+        await p.build().delete(cell).commit();
+      } catch {
+        /* ignore */
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
+const STEP_ARTIFACT_TAG = "tour-step";
+
 export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tour?: Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const plugin = useRef<PdbePlugin | null>(null);
+  const plugin = useRef<MolstarPlugin | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [active, setActive] = useState<string>(tour[0]?.id ?? "");
-  const [labels, setLabels] = useState<LabelPoint[]>([]);
   const wrap = useRef<HTMLDivElement>(null);
   const zoomTimer = useRef<number | null>(null);
-  const labelTimer = useRef<number | null>(null);
   const run = useRef(0);
-  const inView = useRef(false);
-  const labelNodes = useRef(new Map<string, HTMLDivElement>());
-  const lineNodes = useRef(new Map<string, SVGLineElement>());
-  const dotNodes = useRef(new Map<string, SVGCircleElement>());
+  const stepRefs = useRef<string[]>([]);
+  const structureRef = useRef<Structure | null>(null);
+  const structureSelRef = useRef<string | null>(null);
 
   const focus = async (step: Step) => {
     setActive(step.id);
     const p = plugin.current;
-    if (!p) return;
+    const structure = structureRef.current ?? (p ? getStructure(p) : undefined);
+    const structureSel = structureSelRef.current;
+    if (!p || !structure || !structureSel) return;
     const token = ++run.current;
-    const dark = document.documentElement.classList.contains("dark");
-    const metalGold = { r: 255, g: 196, b: 64 };
 
-    // `focus` re-frames the camera on the first key residue; the other residues
-    // are drawn as ball-and-stick so the active site reads clearly.
-    const atoms: Record<string, unknown>[] = step.residues.map((r, k) => ({
-      auth_asym_id: r.chain,
-      auth_residue_number: r.num,
-      color: step.color,
-      sideChain: true,
-      representation: "ball-and-stick",
-      focus: k === 0,
-    }));
-    const metalInStep = step.residues.some((r) => r.chain === METAL.chain && r.num === METAL.num);
-    if (!metalInStep) {
-      atoms.push({
-        auth_asym_id: METAL.chain,
-        auth_residue_number: METAL.num,
-        representation: "ball-and-stick",
-        representationColor: metalGold,
+    const keyResidues = [...step.residues];
+    const metalInStep = keyResidues.some((r) => r.chain === METAL.chain && r.num === METAL.num);
+    const metal = metalInStep ? [] : [METAL];
+    const highlight = [...keyResidues, ...metal];
+
+    // Clear the previous step's native artifacts (components + native labels).
+    await removeByTag(p, STEP_ARTIFACT_TAG, stepRefs.current);
+    await removeByTag(p, TOUR_LABEL_TAG, []);
+    if (token !== run.current) return;
+
+    const stepColor = toColor(step.color);
+
+    // Ball-and-stick on the key residues, native components + uniform color.
+    for (const r of keyResidues) {
+      const comp = await p.builders.structure.tryCreateComponentFromExpression(
+        structureSel,
+        residueExpression(r.chain, r.num),
+        `tour-res-${r.chain}-${r.num}`,
+        { label: `${r.chain} ${r.num}`, tags: [STEP_ARTIFACT_TAG] },
+      );
+      if (token !== run.current) return;
+      if (!comp) continue;
+      stepRefs.current.push(comp.ref);
+      const repr = await p.builders.structure.representation.addRepresentation(comp, {
+        type: "ball-and-stick",
+        color: "element-symbol",
+        typeParams: { multipleBonds: "offset", aromaticBonds: true, metalCoordination: "dashed" },
       });
+      if (repr) stepRefs.current.push(repr.ref);
     }
 
-    // Chain A keeps its own cartoon colours; the remaining chains are overpainted
-    // a flat ghost tone, so the subject chain stands out without hiding the assembly.
-    const ghostColor = dark ? { r: 34, g: 44, b: 58 } : { r: 240, g: 242, b: 238 };
-    const ghosts = GHOST_CHAINS.map((chain) => ({
-      auth_asym_id: chain,
-      color: ghostColor,
-    }));
+    // The catalytic zinc, gold, ball-and-stick.
+    for (const m of metal) {
+      const comp = await p.builders.structure.tryCreateComponentFromExpression(
+        structureSel,
+        residueExpression(m.chain, m.num),
+        `tour-metal-${m.chain}-${m.num}`,
+        { label: `${m.chain} ${m.num}`, tags: [STEP_ARTIFACT_TAG] },
+      );
+      if (token !== run.current) return;
+      if (!comp) continue;
+      stepRefs.current.push(comp.ref);
+      const repr = await p.builders.structure.representation.addRepresentation(comp, {
+        type: "ball-and-stick",
+        color: "element-symbol",
+        typeParams: { multipleBonds: "offset", aromaticBonds: true, metalCoordination: "dashed" },
+      });
+      if (repr) stepRefs.current.push(repr.ref);
+    }
 
-    await p.visual.clearSelection();
-    if (token !== run.current) return;
-    await p.visual.select({
-      data: [...ghosts, ...atoms],
-    });
-    if (token !== run.current) return;
+    // Native non-covalent bonds, scoped to the active site only:
+    // hydrogen bonds + metal coordination, on a component holding just the
+    // key residues + metal. Covalent bonds come from ball-and-stick.
+    if (highlight.length) {
+      const residueTests = highlight.map((r) =>
+        MS.core.logic.and([
+          MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_asym_id(), r.chain]),
+          MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_seq_id(), r.num]),
+        ]),
+      );
+      const activeSiteExpr: Expression = MS.struct.generator.atomGroups({
+        "atom-test": MS.core.logic.or(residueTests),
+      });
+      let activeSite:
+        | Awaited<ReturnType<typeof p.builders.structure.tryCreateComponentFromExpression>>
+        | undefined;
+      try {
+        activeSite = await p.builders.structure.tryCreateComponentFromExpression(
+          structureSel,
+          activeSiteExpr,
+          "tour-active-site",
+          { label: "Active site", tags: [STEP_ARTIFACT_TAG] },
+        );
+      } catch {
+        activeSite = undefined;
+      }
+      if (token !== run.current) return;
+      if (activeSite) {
+        stepRefs.current.push(activeSite.ref);
+        const activeSiteData = activeSite.cell?.obj?.data;
+        try {
+          if (activeSiteData) {
+            const off = { name: "off" as const, params: {} };
+            const providers = {
+              ionic: off,
+              "pi-stacking": off,
+              "cation-pi": off,
+              "halogen-bonds": off,
+              "hydrogen-bonds": {
+                name: "on" as const,
+                params: PD.getDefaultValues(HydrogenBondsProvider.params),
+              },
+              "weak-hydrogen-bonds": off,
+              hydrophobic: off,
+              "metal-coordination": {
+                name: "on" as const,
+                params: PD.getDefaultValues(MetalCoordinationProvider.params),
+              },
+            };
+            // Native computed interactions, filtered to hydrogen-bonds + metal-coordination.
+            await InteractionsProvider.attach(
+              {
+                runtime: RuntimeContext.Synchronous,
+                assetManager: p.managers.asset,
+                errorContext: p.errorContext,
+              },
+              activeSiteData.root,
+              { providers: providers as never, bridges: { "water-bridges": off } },
+              true,
+            );
+          }
+          const repr = await p.builders.structure.representation.addRepresentation(activeSite, {
+            type: InteractionsRepresentationProvider,
+          });
+          if (repr) stepRefs.current.push(repr.ref);
+        } catch {
+          /* non-covalent rendering is an enhancement; never block the view */
+        }
+      }
+    }
+
+    // Native Mol* 3D labels on every highlighted residue (and zinc).
+    for (const r of highlight) {
+      const loci = StructureElement.Loci.fromExpression(
+        structureRef.current ?? structure,
+        residueExpression(r.chain, r.num),
+      );
+      if (StructureElement.Loci.isEmpty(loci)) continue;
+      const isMetal = r.chain === METAL.chain && r.num === METAL.num;
+      const textColor = isMetal && !metalInStep ? METAL_GOLD : stepColor;
+      const result = await p.managers.structure.measurement.addLabel(loci, {
+        selectionTags: TOUR_LABEL_TAG,
+        reprTags: TOUR_LABEL_TAG,
+        labelParams: {
+          textColor,
+          borderColor: textColor,
+          background: true,
+          backgroundColor: Color.fromRgb(17, 23, 38),
+          backgroundOpacity: 0.78,
+          borderWidth: 0.1,
+          textSize: 0.26,
+          sizeFactor: 0.8,
+          tether: true,
+          tetherLength: 0.6,
+          tetherBaseWidth: 0.35,
+          attachment: "top-center",
+        },
+      });
+      if (token !== run.current) return;
+      if (result) {
+        if (result.selection?.ref) stepRefs.current.push(result.selection.ref);
+        if (result.representation?.ref) stepRefs.current.push(result.representation.ref);
+      }
+    }
+
+    // Native Mol* camera focus on the first key residue.
+    const focusLoci = StructureElement.Loci.fromExpression(
+      structureRef.current ?? structure,
+      residueExpression(keyResidues[0]?.chain ?? CHAIN, keyResidues[0]?.num ?? METAL.num),
+    );
+    if (!StructureElement.Loci.isEmpty(focusLoci)) p.managers.camera.focusLoci(focusLoci);
 
     // Let the focus animation settle before easing the camera back a little.
     reduceClipping(p);
     if (zoomTimer.current) window.clearTimeout(zoomTimer.current);
     zoomTimer.current = window.setTimeout(() => zoomOut(p, 2.2), 850);
-
-    // Callouts are drawn as HTML over the canvas, so they can never be hidden
-    // behind the ribbon or pile up on one another.
-    const labelSpecs: LabelSpec[] = [
-      ...step.residues.map((r) => ({
-        ...r,
-        key: `${r.chain}:${r.num}`,
-        color: step.color,
-      })),
-      ...(metalInStep ? [] : [{ key: `${METAL.chain}:${METAL.num}`, ...METAL, color: metalGold }]),
-    ];
-    // The structure hierarchy is still being built when loadComplete fires, so
-    // resolve atom positions once the components exist (retrying briefly).
-    const placeLabels = (attempt: number) => {
-      if (token !== run.current) return;
-      const points = resolveLabelPoints(p, labelSpecs);
-      if (points.length > 0) {
-        setLabels(points);
-        return;
-      }
-      if (attempt < 40) {
-        if (labelTimer.current) window.clearTimeout(labelTimer.current);
-        labelTimer.current = window.setTimeout(() => placeLabels(attempt + 1), 150);
-      }
-    };
-    placeLabels(0);
   };
 
   useEffect(() => {
     return () => {
       if (zoomTimer.current) window.clearTimeout(zoomTimer.current);
-      if (labelTimer.current) window.clearTimeout(labelTimer.current);
     };
   }, []);
 
-  // Only tick projections while the viewer is on screen.
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const io = new IntersectionObserver((e) => (inView.current = e[0]?.isIntersecting ?? false), {
-      threshold: 0.05,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // Project each labelled residue to screen space every frame so the callouts
-  // follow the structure while it is rotated or zoomed.
-  useEffect(() => {
-    if (state !== "ready") return;
-    let raf = 0;
-    const out = [0, 0, 0, 0];
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      if (!inView.current) return;
-      const el = ref.current;
-      const camera = plugin.current?.plugin?.canvas3d?.camera;
-      if (!el || !camera || labels.length === 0) return;
-      const width = el.clientWidth;
-      const height = el.clientHeight;
-      // Molstar projects into backing-store pixels; convert to CSS pixels so the
-      // callouts line up on HiDPI screens.
-      const canvas = el.querySelector("canvas");
-      const scale = canvas && canvas.clientWidth > 0 ? canvas.width / canvas.clientWidth : 1;
-      const compact = width < 480;
-      const offsets = labelScreenOffsets(labels.length);
-      labels.forEach((label, i) => {
-        const node = labelNodes.current.get(label.key);
-        if (!node) return;
-        const projected = camera.project(out, [label.x, label.y, label.z]);
-        const px = (projected[0] ?? 0) / scale;
-        const py = (projected[1] ?? 0) / scale;
-        const w = projected[3] ?? 1;
-        const onScreen = w > 0 && px > -40 && px < width + 40 && py > -40 && py < height + 40;
-        node.style.visibility = onScreen ? "visible" : "hidden";
-        lineNodes.current
-          .get(label.key)
-          ?.style.setProperty("visibility", onScreen ? "visible" : "hidden");
-        dotNodes.current
-          .get(label.key)
-          ?.style.setProperty("visibility", onScreen ? "visible" : "hidden");
-        if (!onScreen) return;
-        // Keep the whole pill inside the frame, and out from under the reset
-        // control in the top-right corner.
-        const halfW = node.offsetWidth / 2 || 34;
-        const halfH = node.offsetHeight / 2 || 12;
-        const offset = offsets[i] ?? [0, -72];
-        let lx = px + offset[0] * (compact ? 0.62 : 1);
-        let ly = py + offset[1] * (compact ? 0.82 : 1);
-        lx = Math.min(width - halfW - 8, Math.max(halfW + 8, lx));
-        ly = Math.min(height - halfH - 8, Math.max(halfH + 8, ly));
-        if (lx + halfW > width - 64 && ly - halfH < 64) {
-          ly = Math.min(height - halfH - 8, 64 + halfH);
-        }
-        node.style.left = `${lx}px`;
-        node.style.top = `${ly}px`;
-        const line = lineNodes.current.get(label.key);
-        if (line) {
-          line.setAttribute("x1", String(px));
-          line.setAttribute("y1", String(py));
-          line.setAttribute("x2", String(lx));
-          line.setAttribute("y2", String(ly));
-        }
-        dotNodes.current.get(label.key)?.setAttribute("cx", String(px));
-        dotNodes.current.get(label.key)?.setAttribute("cy", String(py));
-      });
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [state, labels]);
-
+  // Lazily create the native viewer once the component scrolls into view.
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
@@ -434,41 +388,108 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
   }, []);
 
   useEffect(() => {
-    if (state !== "loading" || !ref.current || !window) return;
+    if (state !== "loading" || !ref.current) return;
     let cancelled = false;
-    load()
-      .then(() => {
-        if (cancelled || !ref.current || !window.PDBeMolstarPlugin) return;
-        const p = new window.PDBeMolstarPlugin();
-        plugin.current = p;
-        const dark = document.documentElement.classList.contains("dark");
-        p.events.loadComplete.subscribe(() => {
-          setState("ready");
-          reduceClipping(p);
-          const first = tour[0];
-          if (first) void focus(first);
-        });
-        void p.render(ref.current, {
-          customData: { url: chainUrl(pdb), format: "mmcif" },
-          hideControls: true,
-          hideCanvasControls: ["expand", "selection", "animation", "controlToggle", "controlInfo"],
-          bgColor: dark ? { r: 17, g: 23, b: 38 } : { r: 250, g: 247, b: 240 },
-          sequencePanel: false,
-          landscape: true,
-          reactive: true,
-          lighting: "glossy",
-          visualStyle: "cartoon",
-          alphafoldView: false,
-          pdbeLink: false,
-          subscribeEvents: false,
-        });
-      })
-      .catch(() => setState("error"));
+
+    const init = async () => {
+      const target = ref.current;
+      if (!target) return;
+      const dark = document.documentElement.classList.contains("dark");
+
+      const spec: PluginUISpec = {
+        ...DefaultPluginUISpec(),
+        layout: {
+          initial: { isExpanded: false, showControls: false, controlsDisplay: "reactive" },
+        },
+        components: {
+          ...DefaultPluginUISpec().components,
+          controls: { top: "none", bottom: "none", left: "none", right: "none" },
+          remoteState: "none",
+        },
+        config: [
+          [PluginConfig.Viewport.ShowExpand, false],
+          [PluginConfig.Viewport.ShowControls, false],
+          [PluginConfig.Viewport.ShowSettings, false],
+          [PluginConfig.Viewport.ShowSelectionMode, false],
+          [PluginConfig.Viewport.ShowAnimation, false],
+          [PluginConfig.Viewport.ShowTrajectoryControls, false],
+        ],
+      };
+
+      const p = await createPluginUI({ target, render: renderReact18, spec });
+      if (cancelled) {
+        p.dispose();
+        return;
+      }
+      plugin.current = p;
+
+      // Background matching the site theme.
+      p.canvas3d?.setProps({
+        renderer: {
+          backgroundColor: dark ? Color.fromRgb(17, 23, 38) : Color.fromRgb(250, 247, 240),
+        },
+      });
+
+      // Native structure loading: mmCIF → trajectory → model → structure.
+      const data = await p.builders.data.download(
+        { url: chainUrl(pdb), isBinary: false },
+        { state: { isGhost: true } },
+      );
+      if (cancelled) return;
+      const trajectory = await p.builders.structure.parseTrajectory(data, "mmcif");
+      if (cancelled) return;
+      const model = await p.builders.structure.createModel(trajectory, { modelIndex: 0 });
+      if (cancelled) return;
+      const structureSel = await p.builders.structure.createStructure(model, {
+        name: "model",
+        params: {},
+      });
+      if (cancelled) return;
+
+      const structure = structureSel.cell?.obj?.data;
+      structureRef.current = structure ?? null;
+      structureSelRef.current = structureSel.ref;
+      if (!structure) throw new Error("no structure");
+
+      // Subject chain A: single native cartoon chain.
+      const subject = await p.builders.structure.tryCreateComponentFromExpression(
+        structureSel,
+        chainExpression([CHAIN]),
+        "subject-chain",
+        { label: `Chain ${CHAIN}` },
+      );
+      if (subject) {
+        await p.builders.structure.representation.addRepresentation(subject, { type: "cartoon" });
+      }
+
+      if (cancelled) return;
+      reduceClipping(p);
+      setState("ready");
+
+      const first = tour[0];
+      if (first) void focus(first);
+    };
+
+    init().catch(() => {
+      if (!cancelled) setState("error");
+    });
+
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, pdb]);
+
+  // Dispose the native plugin on unmount.
+  useEffect(() => {
+    return () => {
+      const p = plugin.current;
+      plugin.current = null;
+      structureRef.current = null;
+      structureSelRef.current = null;
+      if (p) void p.dispose();
+    };
+  }, []);
 
   const step = tour.find((t) => t.id === active) ?? tour[0];
   return (
@@ -478,49 +499,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
         data-lenis-prevent
       >
         <div ref={ref} className="absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 z-10">
-          <svg className="absolute inset-0 z-10 h-full w-full overflow-visible">
-            {labels.map((l) => (
-              <g key={l.key}>
-                <line
-                  ref={(node) => {
-                    if (node) lineNodes.current.set(l.key, node);
-                    else lineNodes.current.delete(l.key);
-                  }}
-                  className="invisible"
-                  stroke={`rgba(${l.color.r},${l.color.g},${l.color.b},0.75)`}
-                  strokeWidth={1.25}
-                  strokeLinecap="round"
-                />
-                <circle
-                  ref={(node) => {
-                    if (node) dotNodes.current.set(l.key, node);
-                    else dotNodes.current.delete(l.key);
-                  }}
-                  className="invisible"
-                  r={2.6}
-                  fill={`rgb(${l.color.r} ${l.color.g} ${l.color.b})`}
-                />
-              </g>
-            ))}
-          </svg>
-          {labels.map((l) => (
-            <div
-              key={l.key}
-              ref={(node) => {
-                if (node) labelNodes.current.set(l.key, node);
-                else labelNodes.current.delete(l.key);
-              }}
-              className="invisible absolute left-0 top-0 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-foreground/15 bg-background/85 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wide text-foreground shadow-sm backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[10px]"
-            >
-              <span
-                className="size-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: `rgb(${l.color.r} ${l.color.g} ${l.color.b})` }}
-              />
-              {l.text}
-            </div>
-          ))}
-        </div>
         {state !== "ready" ? (
           <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 text-muted-foreground">
             {state === "error" ? (
@@ -558,14 +536,14 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
           </motion.div>
         ) : null}
         <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full bg-background/70 px-3 py-1 font-mono text-[11px] backdrop-blur">
-          PDB {pdb.toUpperCase()} · chain {CHAIN} highlighted · others ghosted
+          PDB {pdb.toUpperCase()} · single chain {CHAIN} · active site labelled
         </div>
         <div className="pointer-events-none absolute bottom-3 right-3 z-20 hidden rounded-full bg-background/70 px-3 py-1 font-mono text-[11px] backdrop-blur sm:block">
           drag to rotate · scroll to zoom
         </div>
         <button
           type="button"
-          onClick={() => void plugin.current?.visual.reset({ camera: true })}
+          onClick={() => plugin.current?.managers.camera.reset()}
           className="absolute right-3 top-3 z-20 rounded-full bg-background/80 p-2 backdrop-blur"
           aria-label="Reset view"
         >

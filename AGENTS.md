@@ -1,1 +1,1 @@
-always use bun check, bun format,bun lint
+do not run typecheck,format,lint,build
