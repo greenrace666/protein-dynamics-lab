@@ -46,10 +46,20 @@ export function SectionTitle({
 }
 
 /** Small hand-drawn style callout used to steer attention. */
-export function Doodle({ children, className }: { children: ReactNode; className?: string }) {
+export function Doodle({
+  children,
+  className,
+  compact = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  compact?: boolean;
+}) {
   return (
     <span
-      className={`inline-flex -rotate-3 items-center gap-1 rounded-2xl rounded-bl-none border-2 border-foreground bg-accent px-3 py-1 font-display text-sm font-semibold text-accent-foreground shadow-[3px_3px_0_0_var(--foreground)] ${className ?? ""}`}
+      className={`inline-flex -rotate-3 items-center gap-1 rounded-2xl rounded-bl-none border-2 border-foreground bg-accent font-display font-semibold text-accent-foreground shadow-[3px_3px_0_0_var(--foreground)] ${
+        compact ? "px-2 py-1 text-[11px]" : "px-3 py-1 text-sm"
+      } ${className ?? ""}`}
     >
       {children}
     </span>

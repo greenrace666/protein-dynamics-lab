@@ -63,7 +63,7 @@ function Pubs() {
         title="Papers & preprints"
         sub={`${publications.length} works from the group, newest first.`}
       />
-      <div className="glass sticky top-24 z-20 mb-10 space-y-3 rounded-3xl p-4">
+      <div className="glass mb-10 space-y-3 rounded-3xl p-4">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -103,7 +103,7 @@ function Pubs() {
       </div>
       {years.map((y) => (
         <section key={y} className="mb-10 grid gap-4 md:grid-cols-[100px_1fr]">
-          <h2 className="font-display text-4xl font-bold text-primary md:sticky md:top-56 md:self-start">
+          <h2 className="font-display text-4xl font-bold text-primary md:sticky md:top-24 md:self-start">
             {y}
           </h2>
           <div className="space-y-3">

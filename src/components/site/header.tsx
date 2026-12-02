@@ -23,7 +23,10 @@ export function SiteHeader() {
             Protein Dynamics<span className="hidden text-primary sm:inline"> Lab</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-0.5 whitespace-nowrap xl:flex" aria-label="Main">
+        <nav
+          className="hidden items-center gap-0.5 whitespace-nowrap min-[1120px]:flex"
+          aria-label="Main"
+        >
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -45,7 +48,7 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="rounded-full xl:hidden"
+                className="rounded-full min-[1120px]:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="size-5" />

@@ -91,12 +91,11 @@ function Card({ m, flip }: { m: Member; flip: boolean }) {
             loading="lazy"
             className="animate-floaty relative w-full drop-shadow-2xl"
           />
-          <Doodle className={`absolute bottom-4 ${flip ? "right-0" : "left-0"}`}>{m.role}</Doodle>
         </motion.div>
 
         {/* Details side. */}
         <div className={`min-w-0 ${flip ? "md:order-1" : ""}`}>
-          <h3 className="text-3xl font-bold leading-tight">{m.name}</h3>
+          <Doodle className="mb-2 text-xl leading-tight">{m.name}</Doodle>
           <p className="mt-2 flex items-start gap-2 text-muted-foreground">
             <Microscope className="mt-1 size-4 shrink-0 text-primary" />
             {m.project}

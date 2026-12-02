@@ -25,6 +25,10 @@ const PDF = [
 ];
 
 function Contact() {
+  // The yellow doodle carries the room/building; keep the rest of the postal
+  // address as normal text underneath it.
+  const addressRest = LAB.address.split(", ").slice(2).join(", ");
+
   return (
     <div className="mx-auto max-w-6xl px-5 pt-32">
       <SectionTitle kicker="Contact & Join" title="Visit Us" />
@@ -34,7 +38,8 @@ function Contact() {
             <MapPin className="mt-1 size-5 shrink-0 text-primary" />
             <div>
               <p className="font-semibold">Lab address</p>
-              <p className="text-muted-foreground">{LAB.address}</p>
+              <Doodle className="mt-2">Lab B103 · Coral Building</Doodle>
+              <p className="mt-3 text-muted-foreground">{addressRest}</p>
               <a
                 href={LAB.mapLink}
                 target="_blank"
@@ -54,7 +59,6 @@ function Contact() {
               </a>
             </div>
           </div>
-          <Doodle>Lab B103 · Coral Building</Doodle>
         </Reveal>
         <Reveal className="glass overflow-hidden rounded-[2rem]">
           <iframe

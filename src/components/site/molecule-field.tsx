@@ -25,12 +25,12 @@ export function MoleculeField() {
       );
     };
     const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      // The canvas is fixed to the layout viewport; excluding classic scrollbar
+      // width keeps it from overflowing the page horizontally.
+      w = document.documentElement.clientWidth;
+      h = document.documentElement.clientHeight;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(Math.min(200, (w * h) / 7000));
       pts = Array.from({ length: n }, () => ({
@@ -109,6 +109,6 @@ export function MoleculeField() {
     };
   }, []);
   return (
-    <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />
+    <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />
   );
 }

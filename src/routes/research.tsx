@@ -33,7 +33,7 @@ function Research() {
       <SectionTitle
         kicker="Research"
         title="Enzymes in motion, explained in pictures"
-        sub="Tap through each story. Figures are from our recent papers."
+        sub="Figures are from our recent papers."
       />
       <Reveal className="mb-20 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {PIPE.map((p, k) => (

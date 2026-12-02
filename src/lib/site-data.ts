@@ -64,9 +64,9 @@ export const MEMBERS: Member[] = [
     name: "Dr. Akhilesh Jaiswar",
     role: "Postdoctoral Fellow",
     photo: akhilesh,
-    education: ["Ph.D., Department of Chemical Sciences, IISER Kolkata (2020–2026)"],
-    project: "Free-energy simulations of metal ions and biomolecules",
-    highlights: ["Atomistic and free-energy simulations of Mg²⁺–RNA interactions"],
+    education: ["Ph.D., Department of Chemical Sciences, IISER Kolkata"],
+    project: "Understanding functions dynamics of Carbonic Anhydrase IX",
+    highlights: ["Molecular Dynamics Simulations using Enhanced Sampling methods"],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/akhilesh-jaiswar-a6431a325" },
       { kind: "scholar", href: "https://scholar.google.com/citations?user=1porELUAAAAJ&hl=en" },
@@ -133,11 +133,8 @@ export const MEMBERS: Member[] = [
     photo: nikil,
     education: [
       "Direct Ph.D., Department of Chemistry, IIT Kharagpur (2026–present)",
-      "Undergraduate research, SASTRA University, Thanjavur",
-      "Summer intern, Chemical Engineering, IIT Dharwad",
-      "GATE AIR 14",
     ],
-    project: "Computational structural biology, protein engineering and drug design",
+    project: "Computational structural biology`",
     highlights: ["Protein engineering & drug-discovery pipelines", "Python for structural biology"],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/nikil-krishna-0b2a5b1bb" },
