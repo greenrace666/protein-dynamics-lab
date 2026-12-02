@@ -16,8 +16,7 @@ import { THEMES } from "@/lib/research";
 import { publications } from "@/lib/publications";
 import { resolveCitation } from "@/lib/citations";
 
-export type PageSlug =
-  "" | "research" | "pi" | "team" | "publications" | "teaching" | "contact" | "play";
+export type PageSlug = "" | "research" | "pi" | "team" | "publications" | "teaching" | "contact";
 
 /** Pages that have a Markdown form, in nav order. */
 export const MD_PAGES: { slug: PageSlug; path: string; label: string }[] = [
@@ -28,7 +27,6 @@ export const MD_PAGES: { slug: PageSlug; path: string; label: string }[] = [
   { slug: "publications", path: "/publications", label: "Publications" },
   { slug: "teaching", path: "/teaching", label: "Teaching & Media" },
   { slug: "contact", path: "/contact", label: "Contact & Join" },
-  { slug: "play", path: "/play", label: "Play" },
 ];
 
 export function isPageSlug(s: string): s is PageSlug {
@@ -358,19 +356,6 @@ function contact() {
   ].join("\n");
 }
 
-function play() {
-  return [
-    "# Play: fold a protein",
-    "",
-    "A small in-browser folding puzzle. Proteins fold so their water-hating parts hide together in the middle.",
-    "",
-    "1. Tap a glowing square next to the last bead to grow the chain.",
-    "2. Red H beads hate water. Make them touch — each new contact scores −1.",
-    "3. Lower energy is better. Match the best-known score to win.",
-    "",
-  ].join("\n");
-}
-
 /** Build the full Markdown document for one page. */
 export function pageMarkdown(slug: PageSlug, origin: string): string {
   const body = (() => {
@@ -387,8 +372,6 @@ export function pageMarkdown(slug: PageSlug, origin: string): string {
         return teaching();
       case "contact":
         return contact();
-      case "play":
-        return play();
       default:
         return home(origin);
     }
@@ -410,8 +393,6 @@ const pageSummary = (slug: PageSlug) => {
       return "NPTEL thermodynamics courses and lab news.";
     case "contact":
       return "Address, map, and how to join via IIT Kharagpur admissions.";
-    case "play":
-      return "Protein folding mini-game.";
     default:
       return "Overview, 3D view of carbonic anhydrase IX (PDB 6FE2), team and latest papers.";
   }

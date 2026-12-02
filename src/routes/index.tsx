@@ -161,21 +161,6 @@ function Index() {
           </Reveal>
         </div>
       </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-10">
-        <Reveal className="relative overflow-hidden rounded-[2.5rem] border-2 border-foreground bg-accent p-8 text-accent-foreground shadow-[6px_6px_0_0_var(--foreground)] sm:p-12">
-          <h2 className="text-3xl font-bold sm:text-4xl">Fold a protein yourself</h2>
-          <p className="mt-2 max-w-xl">
-            Bury the water-hating beads in our little folding puzzle and find the lowest energy.
-          </p>
-          <Link
-            to="/play"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 font-semibold text-background"
-          >
-            Play now <ArrowRight className="size-4" />
-          </Link>
-        </Reveal>
-      </section>
     </>
   );
 }

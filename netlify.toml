@@ -7,3 +7,16 @@
 [build.environment]
   NITRO_PRESET = "netlify"
   NODE_VERSION = "22"
+
+# EXPERIMENTAL Foldit-as-WASM (foldit-org/foldit, self-hosted under /foldit/).
+# `foldit-web` uses wasm-bindgen-rayon -> SharedArrayBuffer, which requires a
+# cross-origin-isolated context. Scope COOP/COEP to /foldit/* ONLY so the rest
+# of the site is unaffected. Foldit also ships coi-serviceworker.js as a
+# fallback for hosts that can't set these headers.
+# NOTE: COEP=require-corp can block cross-origin assets inside /foldit/
+# (e.g. Google Fonts in Foldit's index-web.html) — non-fatal.
+[[headers]]
+  for = "/foldit/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Embedder-Policy = "require-corp"

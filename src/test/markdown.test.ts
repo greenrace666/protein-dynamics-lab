@@ -13,7 +13,6 @@ describe("page markdown", () => {
       "publications",
       "teaching",
       "contact",
-      "play",
     ]);
   });
 

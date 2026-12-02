@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PiRouteImport } from './routes/pi'
-import { Route as PlayRouteImport } from './routes/play'
 import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as TeachingRouteImport } from './routes/teaching'
@@ -31,11 +30,6 @@ const ContactRoute = ContactRouteImport.update({
 const PiRoute = PiRouteImport.update({
   id: '/pi',
   path: '/pi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlayRoute = PlayRouteImport.update({
-  id: '/play',
-  path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicationsRoute = PublicationsRouteImport.update({
@@ -63,7 +57,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/pi': typeof PiRoute
-  '/play': typeof PlayRoute
   '/publications': typeof PublicationsRoute
   '/research': typeof ResearchRoute
   '/teaching': typeof TeachingRoute
@@ -73,7 +66,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/pi': typeof PiRoute
-  '/play': typeof PlayRoute
   '/publications': typeof PublicationsRoute
   '/research': typeof ResearchRoute
   '/teaching': typeof TeachingRoute
@@ -84,7 +76,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/pi': typeof PiRoute
-  '/play': typeof PlayRoute
   '/publications': typeof PublicationsRoute
   '/research': typeof ResearchRoute
   '/teaching': typeof TeachingRoute
@@ -96,7 +87,6 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/pi'
-    | '/play'
     | '/publications'
     | '/research'
     | '/teaching'
@@ -106,7 +96,6 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/pi'
-    | '/play'
     | '/publications'
     | '/research'
     | '/teaching'
@@ -116,7 +105,6 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/pi'
-    | '/play'
     | '/publications'
     | '/research'
     | '/teaching'
@@ -127,7 +115,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   PiRoute: typeof PiRoute
-  PlayRoute: typeof PlayRoute
   PublicationsRoute: typeof PublicationsRoute
   ResearchRoute: typeof ResearchRoute
   TeachingRoute: typeof TeachingRoute
@@ -155,13 +142,6 @@ declare module '@tanstack/react-router' {
       path: '/pi'
       fullPath: '/pi'
       preLoaderRoute: typeof PiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/play': {
-      id: '/play'
-      path: '/play'
-      fullPath: '/play'
-      preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/publications': {
@@ -199,7 +179,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   PiRoute: PiRoute,
-  PlayRoute: PlayRoute,
   PublicationsRoute: PublicationsRoute,
   ResearchRoute: ResearchRoute,
   TeachingRoute: TeachingRoute,

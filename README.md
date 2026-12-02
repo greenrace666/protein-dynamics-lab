@@ -41,7 +41,6 @@ bun run preview    # serve the built Cloudflare worker locally
 | `/publications` | Searchable, year-grouped publication list with DOI links                                |
 | `/teaching`     | NPTEL courses, lab news, IIT Kharagpur and ACS links                                    |
 | `/contact`      | Address, map, and IIT KGP PhD/postdoc admission instructions                            |
-| `/play`         | In-browser protein-folding mini-game                                                    |
 
 ## Content
 

@@ -20,4 +20,3 @@ whole set is also served from `/md/<page>`, and `/md` is the Markdown index.
 
 ## Optional
 
-- [Play](/play.md): Protein folding mini-game.

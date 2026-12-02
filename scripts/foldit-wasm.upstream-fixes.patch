@@ -1,0 +1,67 @@
+diff --git i/Cargo.lock w/Cargo.lock
+index b6e6f2a..a42c2a5 100644
+--- i/Cargo.lock
++++ w/Cargo.lock
+@@ -1422,8 +1422,6 @@ dependencies = [
+ [[package]]
+ name = "foldit-plugin-sdk"
+ version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0b03d29c493b9147051685b76e1858fb40b824936147843891de953bf3d4f7fa"
+ dependencies = [
+  "cbindgen",
+  "molex",
+diff --git i/Cargo.toml w/Cargo.toml
+index 981b68f..1b42c65 100644
+--- i/Cargo.toml
++++ w/Cargo.toml
+@@ -66,6 +66,6 @@ str_to_string = "warn"
+ #[patch."https://github.com/foldit-org/viso"]
+ #viso = { path = "crates/viso" }
+ 
+-#[patch.crates-io]
+-#foldit-plugin-sdk = { path = "crates/foldit-plugin-sdk" }
++[patch.crates-io]
++foldit-plugin-sdk = { path = "crates/foldit-plugin-sdk" }
+ #molex = { path = "crates/molex" }
+diff --git i/crates/foldit-runner/src/orchestrator/core.rs w/crates/foldit-runner/src/orchestrator/core.rs
+index 495f790..4bcb227 100644
+--- i/crates/foldit-runner/src/orchestrator/core.rs
++++ w/crates/foldit-runner/src/orchestrator/core.rs
+@@ -258,6 +258,7 @@ impl Orchestrator {
+             pending_composition_scores: HashMap::new(),
+             #[cfg(not(target_arch = "wasm32"))]
+             pending_queries: HashMap::new(),
++            #[cfg(not(target_arch = "wasm32"))]
+             pending_keyed_queries: HashMap::new(),
+             #[cfg(not(target_arch = "wasm32"))]
+             pending_warms: HashMap::new(),
+@@ -577,7 +578,15 @@ impl Orchestrator {
+     /// and cleaned up in `drain_plugin_updates` on terminal events.
+     #[must_use]
+     pub fn plugin_id_for_stream(&self, request_id: u64) -> Option<&str> {
+-        self.stream_plugins.get(&request_id).map(String::as_str)
++        #[cfg(target_arch = "wasm32")]
++        {
++            let _ = request_id;
++            None
++        }
++        #[cfg(not(target_arch = "wasm32"))]
++        {
++            self.stream_plugins.get(&request_id).map(String::as_str)
++        }
+     }
+ 
+     /// Allocate the next dispatch `request_id`. The orchestrator is the
+diff --git a/crates/foldit-plugin-sdk/src/lib.rs b/crates/foldit-plugin-sdk/src/lib.rs
+index ad93875..249927d 100644
+--- a/crates/foldit-plugin-sdk/src/lib.rs
++++ b/crates/foldit-plugin-sdk/src/lib.rs
+@@ -18,6 +18,7 @@ pub mod abi;
+ 
+ pub mod decode;
+ pub mod error;
++#[cfg(not(target_arch = "wasm32"))]
+ pub mod export;
+ pub mod plugin;
+ pub mod protocol;

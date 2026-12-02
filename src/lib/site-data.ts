@@ -28,7 +28,6 @@ export const NAV = [
   { to: "/publications", label: "Publications" },
   { to: "/teaching", label: "Teaching & Media" },
   { to: "/contact", label: "Contact & Join" },
-  { to: "/play", label: "Play" },
 ] as const;
 
 export type SocialKind = "linkedin" | "scholar" | "orcid" | "email" | "x" | "researchgate" | "web";
