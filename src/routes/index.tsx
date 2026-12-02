@@ -13,13 +13,8 @@ import { preloadMolstar, molstarPreloadLinks, MOLSTAR_PDB } from "@/lib/molstar-
 import { ClientOnly } from "@tanstack/react-router";
 import groupPhoto from "@/assets/group.webp";
 
-// Load the heavy Mol* chunk + PDB structure in parallel with everything else,
-// awaited by React.lazy below instead of triggered only after scroll-into-view.
-const MolstarViewer = lazy(() =>
-  preloadMolstar().then((m) => ({ default: m.MolstarViewer })),
-);
+const MolstarViewer = lazy(() => preloadMolstar().then((m) => ({ default: m.MolstarViewer })));
 
-/** Non-empty loading shell while the preloaded Mol* chunk + PDB resolve. */
 function MolstarFallback() {
   return (
     <div className="glass flex aspect-[16/10] items-center justify-center gap-3 rounded-[2rem] text-muted-foreground">
@@ -29,12 +24,9 @@ function MolstarFallback() {
   );
 }
 
-// Warm the molstar chunk + structure data immediately on the client.
 if (typeof window !== "undefined") void preloadMolstar().catch(() => {});
 
-/** Every image rendered on `/`, discovered in the initial HTML. */
 function homeImagePreloads() {
-  // LCP hero image + group photo first, then everything else; de-duplicated.
   return preloadImages([
     ...HERO_SLIDES.map((s) => s.bg),
     groupPhoto,

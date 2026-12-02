@@ -105,8 +105,6 @@ export function HeroCarousel() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Title and photo share the column; from `sm` up the caption/controls
-          float over the photo's lower edge so the group can stay large. */}
       <div className="relative z-10 flex min-h-0 flex-1 flex-col px-4 pb-5 pt-[clamp(5rem,12svh,7rem)] sm:px-6">
         <motion.div
           style={{ y: scrollTxt }}
@@ -167,8 +165,6 @@ export function HeroCarousel() {
               {slide.sub}
             </motion.p>
           </AnimatePresence>
-          {/* Equal left/right padding keeps the slide dots exactly under the
-              caption; the pause control fills the right padding. */}
           <div className="glass relative flex items-center gap-1 rounded-full py-1 pr-10 pl-10">
             <button
               type="button"

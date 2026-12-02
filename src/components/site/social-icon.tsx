@@ -1,7 +1,6 @@
 import { Globe, Linkedin, Mail, GraduationCap, Twitter, BookOpen } from "lucide-react";
 import type { SocialKind } from "@/lib/site-data";
 
-/** Official ResearchGate "rg" mark (Simple Icons), sized to match lucide icons. */
 function ResearchGateIcon({ className }: { className?: string }) {
   return (
     <svg

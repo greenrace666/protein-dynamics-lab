@@ -157,8 +157,6 @@ function PiPage() {
       <section className="mt-20">
         <SectionTitle kicker="CV" title="CV" />
         <div className="glass overflow-hidden rounded-[2rem] bg-muted/40">
-          {/* Native PDF frame: the browser's own viewer handles scrolling, text
-              selection and mobile pinching, with no third-party embed in between. */}
           <object
             data={PI.cv}
             type="application/pdf"

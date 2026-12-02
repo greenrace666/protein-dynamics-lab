@@ -1,20 +1,16 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Router Link needs a router context; stub it for isolated rendering.
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode }) => <a {...props}>{children}</a>,
 }));
 
-// `motion`'s whileInView needs IntersectionObserver; stub SectionTitle so we
-// can test TeamCarousel itself in environments without IO.
 vi.mock("@/components/site/reveal", () => ({
   SectionTitle: ({ title }: { title: string }) => <h2>{title}</h2>,
 }));
 
 import { TeamCarousel } from "@/components/site/team-carousel";
 
-// --- manual animation-frame driver (no real timers, no setInterval) ---
 let rafQueue = new Map<number, FrameRequestCallback>();
 let rafId = 0;
 let now = 0;
@@ -60,17 +56,15 @@ describe("TeamCarousel continuous marquee", () => {
   });
 
   it("renders without IntersectionObserver and duplicates cards for a seamless loop", () => {
-    expect(typeof IntersectionObserver).toBe("undefined"); // jsdom
+    expect(typeof IntersectionObserver).toBe("undefined");
 
     const { container } = render(<TeamCarousel />);
     expect(screen.getByText("The people behind the simulations")).toBeInTheDocument();
 
     const track = container.querySelector("[data-lenis-prevent]") as HTMLElement;
-    // not interval-stepped snapping anymore
     expect(track.className).not.toContain("snap-mandatory");
 
     const originals = track.querySelectorAll("a[aria-hidden='true']");
-    // duplicate set is present, hidden from a11y, not focusable
     expect(originals.length).toBeGreaterThan(0);
     originals.forEach((el) => expect(el.getAttribute("tabindex")).toBe("-1"));
   });
@@ -80,7 +74,7 @@ describe("TeamCarousel continuous marquee", () => {
     render(<TeamCarousel />);
     act(() => runFrames(10));
     expect(setIntervalSpy).not.toHaveBeenCalled();
-    expect(rafQueue.size).toBe(1); // one persistent loop kept rescheduling itself
+    expect(rafQueue.size).toBe(1);
   });
 
   it("scrolls continuously and loops seamlessly (scrollLeft stays bounded)", () => {
@@ -89,12 +83,11 @@ describe("TeamCarousel continuous marquee", () => {
 
     const start = track.scrollLeft;
     act(() => runFrames(5));
-    expect(track.scrollLeft).toBeGreaterThan(start); // moving
+    expect(track.scrollLeft).toBeGreaterThan(start);
 
-    // run many frames; never grows unbounded because it wraps at loop width
     act(() => runFrames(2000));
     expect(track.scrollLeft).toBeGreaterThanOrEqual(0);
-    expect(track.scrollLeft).toBeLessThan(1000); // loopWidth == scrollWidth/2 == 500
+    expect(track.scrollLeft).toBeLessThan(1000);
   });
 
   it("pauses while hovered and resumes afterwards", () => {
@@ -105,11 +98,11 @@ describe("TeamCarousel continuous marquee", () => {
     fireEvent.mouseEnter(wrapper);
     const paused = track.scrollLeft;
     act(() => runFrames(30));
-    expect(track.scrollLeft).toBe(paused); // no movement while paused
+    expect(track.scrollLeft).toBe(paused);
 
     fireEvent.mouseLeave(wrapper);
     act(() => runFrames(30));
-    expect(track.scrollLeft).toBeGreaterThan(paused); // resumes
+    expect(track.scrollLeft).toBeGreaterThan(paused);
   });
 
   it("does not get stuck paused after a pointer interaction that ends outside", () => {
@@ -117,7 +110,7 @@ describe("TeamCarousel continuous marquee", () => {
     const track = container.querySelector("[data-lenis-prevent]") as HTMLElement;
 
     fireEvent.pointerDown(track);
-    fireEvent.pointerLeave(track); // released / left outside
+    fireEvent.pointerLeave(track);
     const start = track.scrollLeft;
     act(() => runFrames(30));
     expect(track.scrollLeft).toBeGreaterThan(start);

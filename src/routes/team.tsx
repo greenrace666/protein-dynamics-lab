@@ -55,8 +55,6 @@ function Team() {
           <h2 className="mb-8 text-3xl font-bold">{g.title}</h2>
           <div className="space-y-20">
             {MEMBERS.filter((m) => m.role === g.role).map((m) => {
-              // Alternate against the member's position in the full roster, so the
-              // last postdoc and the first PhD scholar do not both get a left portrait.
               const flip = MEMBERS.indexOf(m) % 2 === 1;
               return <Card key={m.slug} m={m} flip={flip} />;
             })}
@@ -67,15 +65,10 @@ function Team() {
   );
 }
 
-/** A journal name becomes a spoken-phrase line: "Paper in <journal>". */
 function describeHighlight(h: string) {
   return /\d{4}$/.test(h) && /^[A-Z]/.test(h) ? `Paper in ${h}` : h;
 }
 
-/**
- * One member: the cut-out portrait floats on its own side (alternating left/right
- * down the page) and the details sit beside it as a bullet list.
- */
 function Card({ m, flip }: { m: Member; flip: boolean }) {
   return (
     <Reveal>
@@ -83,7 +76,6 @@ function Card({ m, flip }: { m: Member; flip: boolean }) {
         id={m.slug}
         className="grid scroll-mt-28 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12"
       >
-        {/* Portrait side — order swapped on alternate rows. */}
         <motion.div
           initial={false}
           whileHover={{ y: -8 }}
@@ -100,7 +92,6 @@ function Card({ m, flip }: { m: Member; flip: boolean }) {
           />
         </motion.div>
 
-        {/* Details side. */}
         <div className={`min-w-0 ${flip ? "md:order-1" : ""}`}>
           <Doodle className="mb-2 text-xl leading-tight">{m.name}</Doodle>
           <p className="mt-2 flex items-start gap-2 text-muted-foreground">

@@ -25,8 +25,6 @@ const PDF = [
 ];
 
 function Contact() {
-  // The yellow doodle carries the room/building; keep the rest of the postal
-  // address as normal text underneath it.
   const addressRest = LAB.address.split(", ").slice(2).join(", ");
 
   return (

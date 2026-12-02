@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 
 type P = { x: number; y: number; vx: number; vy: number; r: number; c: number };
 
-/** Interactive background: drifting atoms that bond when close and shy away from the pointer. */
 export function MoleculeField() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -25,8 +24,6 @@ export function MoleculeField() {
       );
     };
     const resize = () => {
-      // The canvas is fixed to the layout viewport; excluding classic scrollbar
-      // width keeps it from overflowing the page horizontally.
       w = document.documentElement.clientWidth;
       h = document.documentElement.clientHeight;
       canvas.width = Math.max(1, Math.round(w * dpr));
@@ -109,6 +106,10 @@ export function MoleculeField() {
     };
   }, []);
   return (
-    <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+    />
   );
 }

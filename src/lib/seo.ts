@@ -1,7 +1,6 @@
 import type { HeadLink } from "@/lib/image-preload";
 
 export type PageHeadOptions = {
-  /** Extra `<head>` links, e.g. `<link rel="preload" as="image">` for this page. */
   links?: HeadLink[];
 };
 

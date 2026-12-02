@@ -45,7 +45,6 @@ export function SectionTitle({
   );
 }
 
-/** Small hand-drawn style callout used to steer attention. */
 export function Doodle({
   children,
   className,

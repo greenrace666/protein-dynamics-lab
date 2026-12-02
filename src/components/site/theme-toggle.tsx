@@ -11,9 +11,7 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle("dark", next);
     try {
       localStorage.setItem("pdl-theme", next ? "dark" : "light");
-    } catch {
-      /* storage unavailable */
-    }
+    } catch {}
   };
   return (
     <Button

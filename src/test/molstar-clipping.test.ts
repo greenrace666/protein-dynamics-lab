@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 
 import { reduceClipping, CAMERA_CLIPPING } from "@/components/site/molstar-viewer";
 
-// Minimal structural stand-in; `reduceClipping` only touches plugin.canvas3d.
 type TestPlugin = Parameters<typeof reduceClipping>[0];
 
 describe("reduceClipping", () => {

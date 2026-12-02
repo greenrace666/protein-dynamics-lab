@@ -1,14 +1,5 @@
 "use client";
 
-/**
- * Open in Chat — from the Vercel AI Elements / shadcn AI Elements set.
- *
- * The current shadcn docs list `open-in-chat.tsx` under "Elements without a
- * replacement" and point at Dropdown Menu, so this is the upstream component
- * (registry.ai-sdk.dev/open-in-chat.json) ported to our shadcn setup. The only
- * change: Perplexity is offered alongside the official providers, since it is
- * the search-first assistant visitors here reach for.
- */
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -89,9 +80,9 @@ export const OpenInContent = ({ className, ...props }: OpenInContentProps) => (
   <DropdownMenuContent align="end" className={cn("w-[220px]", className)} {...props} />
 );
 
-export type OpenInItemProps = ComponentProps<typeof DropdownMenuItem>;
+type OpenInItemProps = ComponentProps<typeof DropdownMenuItem>;
 
-export const OpenInItem = (props: OpenInItemProps) => <DropdownMenuItem {...props} />;
+const OpenInItem = (props: OpenInItemProps) => <DropdownMenuItem {...props} />;
 
 export type OpenInLabelProps = ComponentProps<typeof DropdownMenuLabel>;
 
@@ -116,7 +107,6 @@ export const OpenInTrigger = ({ children, ...props }: OpenInTriggerProps) => (
   </DropdownMenuTrigger>
 );
 
-/** One menu row that opens `query` in the given provider. */
 export function OpenInProviderItem({ provider }: { provider: ProviderKey }) {
   const { query } = useOpenInContext();
   const p = providers[provider];

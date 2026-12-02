@@ -3,7 +3,6 @@ import { energy, isValidPath, canPlace } from "@/lib/fold";
 
 describe("HP folding rules", () => {
   it("counts a non-neighbour H–H contact as −1", () => {
-    // H P P H folded into a square: residues 0 and 3 touch.
     const path = [
       { x: 0, y: 0 },
       { x: 1, y: 0 },

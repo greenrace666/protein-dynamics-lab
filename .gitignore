@@ -1,4 +1,3 @@
-# Logs
 logs
 *.log
 npm-debug.log*
@@ -16,15 +15,12 @@ dist-ssr
 .nitro
 *.local
 
-# Wrangler / Cloudflare
 .wrangler/
 .dev.vars
 
-# Agent scratch space and generated knowledge graphs
 .claude/
 graphify-out/
 
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -35,5 +31,4 @@ graphify-out/
 *.sln
 *.sw?
 
-# Local Netlify folder
 .netlify

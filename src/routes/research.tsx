@@ -227,14 +227,12 @@ function Story({ theme, flip }: { theme: Theme; flip: boolean }) {
   );
 }
 
-/** Every image shown on /research, preloaded in the initial HTML. */
 function researchImagePreloads() {
   return [
     ...preloadImages([
       ...THEMES.flatMap((t) => t.steps.map((s) => s.fig)),
       ...POSTERS.map((p) => p.src),
     ]),
-    // External structure renders (RCSB CDN) used in the inhibitor theme.
     { rel: "preconnect" as const, href: "https://cdn.rcsb.org" },
   ];
 }

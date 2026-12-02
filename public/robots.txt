@@ -1,10 +1,7 @@
-# Every page is also published as Markdown: append .md to any page URL,
-# or read /llms.txt for the index.
 
 User-agent: *
 Allow: /
 
-# AI crawlers and agents: allowed everywhere, Markdown preferred.
 User-agent: GPTBot
 Allow: /
 
@@ -26,4 +23,3 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# Sitemap: /sitemap.xml

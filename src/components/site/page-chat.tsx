@@ -15,21 +15,16 @@ import {
 } from "@/components/ui/open-in-chat";
 import { MD_PAGES, pageMarkdown, type PageSlug } from "@/lib/markdown";
 
-/** The Markdown slug for a pathname; every nav page has one. */
 function slugFor(pathname: string): PageSlug | null {
   const clean = pathname.replace(/\/+$/, "") || "/";
   return MD_PAGES.find((p) => p.path === clean)?.slug ?? null;
 }
 
-/** The prompt an outside assistant receives: this page, as Markdown, plus its URL. */
 function chatPrompt(slug: PageSlug) {
-  // The menu is client-only, but its JSX is still constructed during SSR; avoid
-  // touching `window` until hydration.
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   return pageMarkdown(slug, origin);
 }
 
-/** Copy the current page as Markdown. */
 export function CopyPageButton() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [copied, setCopied] = useState(false);
@@ -60,18 +55,11 @@ export function CopyPageButton() {
   );
 }
 
-/** Providers offered here, in the order the menu shows them. */
 const MENU: ProviderKey[] = ["chatgpt", "claude", "perplexity", "t3"];
 
-/**
- * "Open in chat" for the current page: hands the page's Markdown to an outside
- * assistant so the visitor can keep asking questions about it. Sits in the header,
- * beside search, and is reused on mobile where the nav collapses.
- */
 export function PageChatMenu({ className }: { className?: string }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const slug = slugFor(pathname);
-  // The home page's slug is the empty string, which is a valid page.
   if (slug === null) return null;
 
   return (

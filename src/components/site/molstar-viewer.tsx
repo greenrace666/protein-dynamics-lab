@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Loader2, RotateCcw } from "lucide-react";
 
-// Native Mol* (molstar) — no custom label rendering, no hand-rolled projection.
 import { createPluginUI } from "molstar/lib/mol-plugin-ui";
 import { renderReact18 } from "molstar/lib/mol-plugin-ui/react18";
 import { DefaultPluginUISpec } from "molstar/lib/mol-plugin-ui/spec";
@@ -67,23 +66,14 @@ export const TOUR: Step[] = [
 
 type Rgb = { r: number; g: number; b: number };
 
-// Single coloured chain: only the catalytic domain (chain A) is shown.
 const CHAIN = "A";
 const METAL = { chain: CHAIN, num: 301 };
 const METAL_GOLD = Color.fromRgb(255, 196, 64);
 
-// Molstar clips geometry with near/far planes that follow the camera. When the
-// camera zooms tightly onto a small selection, the far plane (cameraDistance +
-// radius, with clipFar) pulls inside the scene and hides most of the structure;
-// `minNear` (default 5) also cuts close geometry. Turn distance culling off and
-// widen the clip slab (smaller `radius` => larger clip distance) so the whole
-// chain stays visible, even when we dive into the active site.
 export const CAMERA_CLIPPING = { far: false, minNear: 0.5, radius: 100 };
 
 import type { Canvas3D } from "molstar/lib/mol-canvas3d/canvas3d";
 
-// `reduceClipping` accepts a native Molstar `PluginContext`/`PluginUIContext`
-// (`plugin.canvas3d`) as well as PDBe-style `{ plugin: { canvas3d } }` wrappers.
 type ClippingPlugin = {
   canvas3d?: Canvas3D | null | undefined;
   plugin?: { canvas3d?: Canvas3D | null | undefined } | null | undefined;
@@ -97,9 +87,6 @@ export function reduceClipping(p: ClippingPlugin) {
   canvas3dOf(p)?.setProps({ cameraClipping: CAMERA_CLIPPING });
 }
 
-// Molstar frames a selection very tightly (minRadius 5 Å). A step focuses on a
-// handful of atoms, so gently pull the camera back to keep the surrounding
-// cartoon — and the native residue labels — in frame.
 export function zoomOut(p: ClippingPlugin, factor = 2.3) {
   const canvas = canvas3dOf(p);
   const snapshot = canvas?.camera?.getSnapshot();
@@ -122,7 +109,6 @@ export function zoomOut(p: ClippingPlugin, factor = 2.3) {
 
 const toColor = (c: Rgb): Color => Color.fromRgb(c.r, c.g, c.b);
 
-// Native Mol* selection: author chain + author residue number.
 function residueExpression(chain: string, num: number): Expression {
   return MS.struct.generator.atomGroups({
     "chain-test": MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_asym_id(), chain]),
@@ -138,11 +124,8 @@ function chainExpression(chains: string[]): Expression {
   });
 }
 
-// Native Mol* 3D label (`StructureSelectionsLabel3D`, added by
-// `StructureMeasurementManager.addLabel`). No DOM overlay, no custom projection.
 const TOUR_LABEL_TAG = "tour-label";
 
-// `applyStep` always starts a fresh transaction; PDBe-style plugins are gone.
 type MolstarPlugin = PluginUIContext;
 
 function getStructure(p: MolstarPlugin): Structure | undefined {
@@ -150,27 +133,19 @@ function getStructure(p: MolstarPlugin): Structure | undefined {
 }
 
 async function removeByTag(p: MolstarPlugin, tag: string, refs: string[]) {
-  // Prefer explicit refs we tracked…
   for (const ref of refs.splice(0)) {
     try {
       await p.build().delete(ref).commit();
-    } catch {
-      /* cell already gone */
-    }
+    } catch {}
   }
-  // …and sweep anything tagged, in case state moved under us.
   try {
     const cells = p.state.data.selectQ((q) => q.root.subtree().withTag(tag));
     for (const cell of cells) {
       try {
         await p.build().delete(cell).commit();
-      } catch {
-        /* ignore */
-      }
+      } catch {}
     }
-  } catch {
-    /* ignore */
-  }
+  } catch {}
 }
 
 const STEP_ARTIFACT_TAG = "tour-step";
@@ -200,14 +175,12 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
     const metal = metalInStep ? [] : [METAL];
     const highlight = [...keyResidues, ...metal];
 
-    // Clear the previous step's native artifacts (components + native labels).
     await removeByTag(p, STEP_ARTIFACT_TAG, stepRefs.current);
     await removeByTag(p, TOUR_LABEL_TAG, []);
     if (token !== run.current) return;
 
     const stepColor = toColor(step.color);
 
-    // Ball-and-stick on the key residues, native components + uniform color.
     for (const r of keyResidues) {
       const comp = await p.builders.structure.tryCreateComponentFromExpression(
         structureSel,
@@ -226,7 +199,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
       if (repr) stepRefs.current.push(repr.ref);
     }
 
-    // The catalytic zinc, gold, ball-and-stick.
     for (const m of metal) {
       const comp = await p.builders.structure.tryCreateComponentFromExpression(
         structureSel,
@@ -245,9 +217,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
       if (repr) stepRefs.current.push(repr.ref);
     }
 
-    // Native non-covalent bonds, scoped to the active site only:
-    // hydrogen bonds + metal coordination, on a component holding just the
-    // key residues + metal. Covalent bonds come from ball-and-stick.
     if (highlight.length) {
       const residueTests = highlight.map((r) =>
         MS.core.logic.and([
@@ -294,7 +263,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
                 params: PD.getDefaultValues(MetalCoordinationProvider.params),
               },
             };
-            // Native computed interactions, filtered to hydrogen-bonds + metal-coordination.
             await InteractionsProvider.attach(
               {
                 runtime: RuntimeContext.Synchronous,
@@ -310,13 +278,10 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
             type: InteractionsRepresentationProvider,
           });
           if (repr) stepRefs.current.push(repr.ref);
-        } catch {
-          /* non-covalent rendering is an enhancement; never block the view */
-        }
+        } catch {}
       }
     }
 
-    // Native Mol* 3D labels on every highlighted residue (and zinc).
     for (const r of highlight) {
       const loci = StructureElement.Loci.fromExpression(
         structureRef.current ?? structure,
@@ -350,14 +315,12 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
       }
     }
 
-    // Native Mol* camera focus on the first key residue.
     const focusLoci = StructureElement.Loci.fromExpression(
       structureRef.current ?? structure,
       residueExpression(keyResidues[0]?.chain ?? CHAIN, keyResidues[0]?.num ?? METAL.num),
     );
     if (!StructureElement.Loci.isEmpty(focusLoci)) p.managers.camera.focusLoci(focusLoci);
 
-    // Let the focus animation settle before easing the camera back a little.
     reduceClipping(p);
     if (zoomTimer.current) window.clearTimeout(zoomTimer.current);
     zoomTimer.current = window.setTimeout(() => zoomOut(p, 2.2), 850);
@@ -369,10 +332,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
     };
   }, []);
 
-  // Create the native viewer immediately on mount. The molstar chunk and the
-  // PDB structure are preloaded ahead of time (see `@/lib/molstar-preload`),
-  // so there is no scroll-then-wait gap; `wrap` is no longer gated on
-  // IntersectionObserver. We still require `state === "loading"`.
   useEffect(() => {
     if (state !== "loading" || !ref.current) return;
     let cancelled = false;
@@ -409,16 +368,12 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
       }
       plugin.current = p;
 
-      // Background matching the site theme.
       p.canvas3d?.setProps({
         renderer: {
           backgroundColor: dark ? Color.fromRgb(17, 23, 38) : Color.fromRgb(250, 247, 240),
         },
       });
 
-      // Native structure loading: mmCIF → trajectory → model → structure.
-      // The mmCIF was preloaded in parallel with this chunk; reuse it. Fall
-      // back to Molstar's own downloader if the eager fetch failed.
       const data = await (async () => {
         try {
           const cif = await preloadMolstarData(pdb);
@@ -451,7 +406,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
       structureSelRef.current = structureSel.ref;
       if (!structure) throw new Error("no structure");
 
-      // Subject chain A: single native cartoon chain.
       const subject = await p.builders.structure.tryCreateComponentFromExpression(
         structureSel,
         chainExpression([CHAIN]),
@@ -480,7 +434,6 @@ export function MolstarViewer({ pdb = "6fe2", tour = TOUR }: { pdb?: string; tou
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, pdb]);
 
-  // Dispose the native plugin on unmount.
   useEffect(() => {
     return () => {
       const p = plugin.current;

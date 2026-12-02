@@ -5,42 +5,19 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { MEMBERS } from "@/lib/site-data";
 import { SectionTitle } from "@/components/site/reveal";
 
-/** Continuous auto-scroll speed, in px/second. No intervals — a rAF marquee. */
 const SPEED_PX_PER_SEC = 45;
-/** Never let a single frame advance more than this (tab restore, etc.). */
 const MAX_FRAME_MS = 64;
 
-/**
- * Continuously, seamlessly scrolling team marquee.
- *
- * Unlike an interval/stepped carousel, this scrolls at a constant speed every
- * animation frame (`requestAnimationFrame`, no `setInterval`) and loops forever
- * by rendering a duplicate, aria-hidden set of cards and wrapping `scrollLeft`
- * at the loop width so the seam is invisible.
- *
- * It pauses while hovered, focused, or touched; honours `prefers-reduced-motion`
- * by scrolling slower; stays paused-or-not independent of smoothness; and still
- * offers explicit forward/back controls plus dot navigation. Manual controls
- * nudge the same continuous track.
- *
- * Resilient: doesn't require `IntersectionObserver`; starts even where it's
- * unavailable; re-measures spacing live so it can't silently no-op.
- */
 export function TeamCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const reduced = useRef(false);
   const [index, setIndex] = useState(0);
-  // Track hover / focus / pointer independently so a missed leave/blur event
-  // can never leave the marquee permanently paused.
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const paused = hovered || focused || interacting;
-  // Optimistic: assume visible; IntersectionObserver corrects this. Guarantees
-  // auto-scroll can start even where IO is missing or never reports.
   const [inView, setInView] = useState(true);
 
-  // Mirrors read inside the rAF loop without re-subscribing it.
   const pausedRef = useRef(paused);
   const inViewRef = useRef(inView);
   useEffect(() => {
@@ -55,7 +32,6 @@ export function TeamCarousel() {
     const first = el?.firstElementChild as HTMLElement | null | undefined;
     if (!el || !first) return 0;
     const styles = window.getComputedStyle(el);
-    // `columnGap` can be "normal"; fall back to the `gap` shorthand then 0.
     const gapRaw =
       styles.columnGap && styles.columnGap !== "normal" ? styles.columnGap : styles.gap;
     const gap = Number.parseFloat(gapRaw || "0") || 0;
@@ -63,19 +39,17 @@ export function TeamCarousel() {
     return width + gap;
   }, []);
 
-  /** Width of one full set; scrolling is seamless with period == loopWidth. */
   const loopWidth = useCallback(() => {
     const el = track.current;
     if (!el) return 0;
     const n = MEMBERS.length;
     const a = el.children[0] as HTMLElement | undefined;
-    const b = el.children[n] as HTMLElement | undefined; // first duplicate
+    const b = el.children[n] as HTMLElement | undefined;
     const diff = a && b ? b.offsetLeft - a.offsetLeft : 0;
     if (diff > 0) return diff;
     return el.scrollWidth / 2;
   }, []);
 
-  /** Wrap scrollLeft into [0, loopWidth) so the duplicated set hides the seam. */
   const normalize = useCallback(() => {
     const el = track.current;
     if (!el) return;
@@ -95,7 +69,6 @@ export function TeamCarousel() {
       if (!delta) return;
       const w = loopWidth();
       let next = el.scrollLeft + dir * delta;
-      // wrap before assigning; native scrollLeft clamps, so wrap ourselves
       if (w > 0) next = ((next % w) + w) % w;
       el.scrollLeft = next;
     },
@@ -114,7 +87,6 @@ export function TeamCarousel() {
     [normalize],
   );
 
-  // Respect reduced motion by scrolling slower; listen for live changes.
   useEffect(() => {
     const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
@@ -128,8 +100,6 @@ export function TeamCarousel() {
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    // No IntersectionObserver (older/embedded browsers, jsdom): stay visible so
-    // auto-scroll still runs.
     if (typeof IntersectionObserver === "undefined") {
       setInView(true);
       return;
@@ -144,8 +114,6 @@ export function TeamCarousel() {
     return () => io.disconnect();
   }, []);
 
-  // The continuous rAF marquee. No setInterval: one persistent animation frame
-  // loop advances scrollLeft at a constant speed while visible & not paused.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
@@ -164,7 +132,6 @@ export function TeamCarousel() {
         const speed = reduced.current ? baseSpeed * 0.5 : baseSpeed;
         const w = loopWidth();
         let next = el.scrollLeft + (speed * dt) / 1000;
-        // seamless wrap; assign once to avoid native clamping
         if (w > 0) next = ((next % w) + w) % w;
         el.scrollLeft = next;
       }
@@ -273,7 +240,6 @@ export function TeamCarousel() {
           className="relative flex gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {MEMBERS.map((m) => renderCard(m, m.slug, false))}
-          {/* Duplicate set: makes the loop seamless. Hidden from a11y + focus. */}
           {MEMBERS.map((m) => renderCard(m, `${m.slug}--dup`, true))}
         </div>
 

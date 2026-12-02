@@ -1,16 +1,3 @@
-/**
- * Markdown views of every page, built from the same data the React routes render.
- *
- * One builder per page keeps the page's prose, headings and links in step with the
- * site itself — a fact only ever lives in `site-data.ts`, `research.ts` or
- * `publications.ts`, and both the page and its Markdown read it from there.
- *
- * Consumers:
- *  - `src/server.ts` serves these at `/md/<page>` and `/<page>.md`.
- *  - The same wrapper exposes the text from a page's own URL when a client asks for
- *    `Accept: text/markdown`, so a chatbot can fetch any page as Markdown.
- *  - "Open in chat" hands this text to an outside assistant as its prompt.
- */
 import { LAB, MEMBERS, PI, COURSES } from "@/lib/site-data";
 import { THEMES } from "@/lib/research";
 import { publications } from "@/lib/publications";
@@ -18,7 +5,6 @@ import { resolveCitation } from "@/lib/citations";
 
 export type PageSlug = "" | "research" | "pi" | "team" | "publications" | "teaching" | "contact";
 
-/** Pages that have a Markdown form, in nav order. */
 export const MD_PAGES: { slug: PageSlug; path: string; label: string }[] = [
   { slug: "", path: "/", label: "Home" },
   { slug: "research", path: "/research", label: "Research" },
@@ -48,7 +34,6 @@ function frontMatter(slug: PageSlug, origin: string) {
   ].join("\n");
 }
 
-/** The lab identity block appended to every page. */
 function footer(origin: string) {
   return [
     "---",
@@ -356,7 +341,6 @@ function contact() {
   ].join("\n");
 }
 
-/** Build the full Markdown document for one page. */
 export function pageMarkdown(slug: PageSlug, origin: string): string {
   const body = (() => {
     switch (slug) {
@@ -398,7 +382,6 @@ const pageSummary = (slug: PageSlug) => {
   }
 };
 
-/** Minimal `llms.txt`: summary plus links, as llmstxt.org defines. Under 2,000 words. */
 export function llmsTxt(origin: string): string {
   const lines = [
     `# ${LAB.name}, IIT Kharagpur`,
@@ -413,7 +396,6 @@ export function llmsTxt(origin: string): string {
     "",
   ];
   for (const p of MD_PAGES) {
-    // Home's path is the bare origin, whose Markdown form is `/index.md`.
     const pageUrl = p.path === "/" ? `${origin}/index.md` : `${abs(origin, p.path)}.md`;
     lines.push(`- [${p.label}](${pageUrl}): ${pageSummary(p.slug)}`);
   }
@@ -423,7 +405,6 @@ export function llmsTxt(origin: string): string {
   return lines.join("\n");
 }
 
-/** Markdown response headers shared by every exporter. */
 export const MARKDOWN_HEADERS = {
   "content-type": "text/markdown; charset=utf-8",
   "cache-control": "public, max-age=300",

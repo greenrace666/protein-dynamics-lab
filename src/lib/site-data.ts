@@ -15,7 +15,6 @@ export const LAB = {
     "Lab B103, Coral Building, Department of Chemistry, Indian Institute of Technology Kharagpur, West Bengal 721302, India",
   email: "srabani@chem.iitkgp.ac.in",
   mapQuery: "Department of Chemistry, IIT Kharagpur, West Bengal 721302",
-  // Exact pin for J C Ghosh and P C Ray Twin Science Block (Department of Chemistry)
   mapLatLng: "22.3215337,87.3155912",
   mapLink: "https://maps.app.goo.gl/hVp2psUne3SXaXVXA",
 };
@@ -31,7 +30,7 @@ export const NAV = [
 ] as const;
 
 export type SocialKind = "linkedin" | "scholar" | "orcid" | "email" | "x" | "researchgate" | "web";
-export type Social = { kind: SocialKind; href: string };
+type Social = { kind: SocialKind; href: string };
 
 export type Member = {
   slug: string;
@@ -131,10 +130,8 @@ export const MEMBERS: Member[] = [
     name: "Nikil Krishna",
     role: "PhD Scholar",
     photo: nikil,
-    education: [
-      "Direct Ph.D., Department of Chemistry, IIT Kharagpur (2026–present)",
-    ],
-    project: "Computational structural biology`",
+    education: ["Direct Ph.D., Department of Chemistry, IIT Kharagpur (2026–present)"],
+    project: "Computational structural biology",
     highlights: ["Protein engineering & drug-discovery pipelines", "Python for structural biology"],
     socials: [
       { kind: "linkedin", href: "https://www.linkedin.com/in/nikil-krishna-0b2a5b1bb" },
@@ -149,9 +146,6 @@ export const PI = {
   title: "Professor, Department of Chemistry, IIT Kharagpur",
   photo: srabani,
   email: "srabani@chem.iitkgp.ac.in",
-  // Self-hosted copy of the IIT KGP bio-sketch. The institute server sends
-  // X-Frame-Options: SAMEORIGIN / CSP frame-ancestors 'self', so an embedded
-  // Google Docs viewer (or any iframe) cannot fetch it from our origin.
   cv: "/srabani-taraphder-cv.pdf",
   cvSource: "https://www.iitkgp.ac.in/assets/bio_sketch/OTYwMjM=.pdf",
   summary:
