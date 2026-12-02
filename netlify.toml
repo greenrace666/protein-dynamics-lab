@@ -1,0 +1,9 @@
+# Netlify deployment for the TanStack Start + Nitro app.
+# Build emits static assets to `dist` and a Netlify function to `.netlify/functions-internal`.
+[build]
+  command = "bun install && bun run build"
+  publish = "dist"
+
+[build.environment]
+  NITRO_PRESET = "netlify"
+  NODE_VERSION = "22"
